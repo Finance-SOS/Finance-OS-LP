@@ -1,0 +1,180 @@
+import React from 'react';
+import {
+  UserPlus,
+  FileUp,
+  Smartphone,
+  ArrowUpRight,
+  Calculator,
+  StickyNote,
+  FolderKanban,
+  CreditCard,
+  Search,
+  Printer,
+  Globe,
+} from 'lucide-react';
+import { APP_URL, APP_DISPLAY_DOMAIN } from '../lib/themes';
+
+const STEPS = [
+  {
+    number: '01',
+    icon: UserPlus,
+    title: 'Crie sua conta em segundos',
+    description:
+      'Acesse osfinance.com.br pelo computador ou celular. Sem burocracia, sem pedir senha do banco e com categorias já prontas para começar.',
+  },
+  {
+    number: '02',
+    icon: FileUp,
+    title: 'Importe extratos ou lance em 1 toque',
+    description:
+      'Traga faturas em CSV ou OFX com categorização automática, ou cadastre despesas fixas, parceladas e receitas usando atalhos rápidos.',
+  },
+  {
+    number: '03',
+    icon: Smartphone,
+    title: 'Instale como app e sincronize tudo',
+    description:
+      'Adicione à tela inicial do celular (iOS ou Android) como PWA. Use até sem internet e acompanhe seu Caixa ao vivo em qualquer lugar.',
+  },
+];
+
+const EXTRAS = [
+  { icon: Search, label: 'Busca Global (Ctrl+K)' },
+  { icon: Calculator, label: 'Calculadora integrada' },
+  { icon: StickyNote, label: 'Bloco de notas financeiras' },
+  { icon: FolderKanban, label: 'Pastas & projetos com cores' },
+  { icon: CreditCard, label: 'Múltiplas contas e cartões' },
+  { icon: Printer, label: 'Relatórios em PDF & CSV' },
+];
+
+export const HowItWorksSection: React.FC = () => {
+  return (
+    <section id="como-funciona" className="py-20 sm:py-28 bg-grid-pattern scroll-mt-20">
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 items-start">
+          {/* Left: 3 Steps */}
+          <div className="lg:col-span-7 space-y-6">
+            <span className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-accent-50 dark:bg-accent-500/15 border border-accent-200/80 dark:border-accent-500/30 text-accent-700 dark:text-accent-300 text-xs font-semibold uppercase tracking-wider">
+              Simples do primeiro minuto
+            </span>
+
+            <h2 className="text-3xl sm:text-4xl lg:text-5xl font-semibold text-slate-900 dark:text-white tracking-tight leading-[1.1]">
+              Comece a usar agora,{' '}
+              <span className="font-editorial italic font-normal text-accent-600 dark:text-accent-300">
+                em qualquer dispositivo
+              </span>
+              .
+            </h2>
+
+            <p className="text-base text-slate-600 dark:text-slate-300 leading-relaxed max-w-2xl">
+              Sem downloads pesados ou configurações complicadas. O Finance OS roda direto no
+              navegador e se transforma em aplicativo no seu celular com experiência fluida.
+            </p>
+
+            <div className="space-y-3.5 pt-2">
+              {STEPS.map((step) => {
+                const Icon = step.icon;
+                return (
+                  <div
+                    key={step.number}
+                    className="velora-card p-5 flex items-start gap-4 hover:border-accent-300 dark:hover:border-accent-500/40 transition-colors"
+                  >
+                    <div className="flex flex-col items-center shrink-0">
+                      <span className="w-11 h-11 rounded-2xl bg-accent-50 dark:bg-accent-500/15 border border-accent-200/70 dark:border-accent-500/25 text-accent-700 dark:text-accent-300 flex items-center justify-center">
+                        <Icon className="w-5 h-5" />
+                      </span>
+                    </div>
+                    <div className="min-w-0">
+                      <div className="flex items-center gap-2">
+                        <span className="text-[11px] font-mono font-semibold text-accent-600 dark:text-accent-300">
+                          PASSO {step.number}
+                        </span>
+                      </div>
+                      <h3 className="text-base font-semibold text-slate-900 dark:text-white mt-0.5">
+                        {step.title}
+                      </h3>
+                      <p className="text-sm text-slate-600 dark:text-slate-300 mt-1 leading-relaxed">
+                        {step.description}
+                      </p>
+                    </div>
+                  </div>
+                );
+              })}
+            </div>
+          </div>
+
+          {/* Right: Live Access Card + Productivity Toolkit */}
+          <div className="lg:col-span-5 space-y-5 lg:mt-14">
+            {/* Access Portal Card */}
+            <div className="rounded-3xl overflow-hidden velora-hero-backdrop p-6 sm:p-7 text-white shadow-2xl border border-white/20">
+              <div className="flex items-center justify-between gap-2">
+                <span className="inline-flex items-center gap-2 px-3 py-1 rounded-full velora-glass text-xs font-medium">
+                  <Globe className="w-3.5 h-3.5 text-emerald-300" />
+                  {APP_DISPLAY_DOMAIN}
+                </span>
+                <span className="inline-flex items-center gap-1.5 text-[11px] text-emerald-200 font-medium">
+                  <span className="w-2 h-2 rounded-full bg-emerald-400 animate-pulse" />
+                  Online 24/7
+                </span>
+              </div>
+
+              <h3 className="mt-5 text-2xl font-semibold tracking-tight">
+                Seu painel financeiro pronto para uso
+              </h3>
+              <p className="mt-2 text-sm text-white/80 leading-relaxed">
+                Acesse sua conta de qualquer navegador no trabalho, em casa ou direto do celular
+                com barra inferior otimizada para o polegar.
+              </p>
+
+              <div className="mt-6 grid grid-cols-3 gap-2 text-center">
+                <div className="velora-glass rounded-2xl p-3">
+                  <span className="block text-lg font-semibold font-mono-numbers">Desktop</span>
+                  <span className="text-[10.5px] text-white/70">Chrome · Edge · Safari</span>
+                </div>
+                <div className="velora-glass rounded-2xl p-3">
+                  <span className="block text-lg font-semibold font-mono-numbers">Mobile</span>
+                  <span className="text-[10.5px] text-white/70">PWA iOS &amp; Android</span>
+                </div>
+                <div className="velora-glass rounded-2xl p-3">
+                  <span className="block text-lg font-semibold font-mono-numbers">Offline</span>
+                  <span className="text-[10.5px] text-white/70">Fila automática</span>
+                </div>
+              </div>
+
+              <a
+                href={APP_URL}
+                target="_blank"
+                rel="noreferrer"
+                className="mt-6 w-full inline-flex items-center justify-center gap-2 px-5 py-3.5 rounded-full bg-white text-[#103640] hover:bg-emerald-50 font-semibold text-sm shadow-lg transition-all hover:-translate-y-0.5"
+              >
+                <span>Abrir {APP_DISPLAY_DOMAIN}</span>
+                <ArrowUpRight className="w-4 h-4" />
+              </a>
+            </div>
+
+            {/* Extra Productivity Tools */}
+            <div className="velora-card p-5 sm:p-6">
+              <span className="block text-xs font-semibold uppercase tracking-wider text-slate-500 dark:text-slate-400 mb-3.5">
+                Ferramentas extras já incluídas
+              </span>
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+                {EXTRAS.map((item) => {
+                  const Icon = item.icon;
+                  return (
+                    <div
+                      key={item.label}
+                      className="flex items-center gap-2.5 px-3 py-2.5 rounded-xl bg-[var(--surface-subtle)] border border-[var(--border-hairline)] text-xs font-medium text-slate-700 dark:text-slate-200"
+                    >
+                      <Icon className="w-4 h-4 text-accent-600 dark:text-accent-300 shrink-0" />
+                      <span>{item.label}</span>
+                    </div>
+                  );
+                })}
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  );
+};

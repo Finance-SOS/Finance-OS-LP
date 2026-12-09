@@ -1,0 +1,280 @@
+@import "tailwindcss";
+
+@custom-variant dark (&:where(.dark, .dark *));
+
+@theme {
+  --font-sans: "DM Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  --font-display: "DM Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  --font-serif: "Instrument Serif", Georgia, "Times New Roman", serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
+
+  --color-accent-50: var(--accent-50);
+  --color-accent-100: var(--accent-100);
+  --color-accent-200: var(--accent-200);
+  --color-accent-300: var(--accent-300);
+  --color-accent-400: var(--accent-400);
+  --color-accent-500: var(--accent-500);
+  --color-accent-600: var(--accent-600);
+  --color-accent-700: var(--accent-700);
+  --color-accent-800: var(--accent-800);
+  --color-accent-900: var(--accent-900);
+  --color-accent-950: var(--accent-950);
+}
+
+/* Preset padrão: Ocean Teal (Velora) */
+:root,
+:root[data-accent-theme="teal"] {
+  --accent-50: #eef8f9;
+  --accent-100: #d5eef0;
+  --accent-200: #addce0;
+  --accent-300: #75c1c9;
+  --accent-400: #3aa0ac;
+  --accent-500: #1b818e;
+  --accent-600: #156773;
+  --accent-700: #13535e;
+  --accent-800: #13444d;
+  --accent-900: #113840;
+  --accent-950: #082329;
+  --hero-stop-1: #123b46;
+  --hero-stop-2: #1f5562;
+  --hero-stop-3: #4f8489;
+  --hero-stop-4: #b5d0cd;
+  --hero-dark-1: #081a21;
+  --hero-dark-2: #102f3a;
+  --hero-dark-3: #0e222a;
+}
+
+:root[data-accent-theme="emerald"] {
+  --accent-50: #ecfdf5;
+  --accent-100: #d1fae5;
+  --accent-200: #a7f3d0;
+  --accent-300: #6ee7b7;
+  --accent-400: #34d399;
+  --accent-500: #10b981;
+  --accent-600: #059669;
+  --accent-700: #047857;
+  --accent-800: #065f46;
+  --accent-900: #064e3b;
+  --accent-950: #022c22;
+  --hero-stop-1: #114338;
+  --hero-stop-2: #1b5c4d;
+  --hero-stop-3: #578f7f;
+  --hero-stop-4: #b9d8ce;
+  --hero-dark-1: #071e19;
+  --hero-dark-2: #0f3229;
+  --hero-dark-3: #0d231e;
+}
+
+:root[data-accent-theme="cyan"] {
+  --accent-50: #f0f7fa;
+  --accent-100: #dcecf3;
+  --accent-200: #bad8e7;
+  --accent-300: #87bbd4;
+  --accent-400: #4e98bb;
+  --accent-500: #2b7598;
+  --accent-600: #1f5c7a;
+  --accent-700: #1a4b64;
+  --accent-800: #183e53;
+  --accent-900: #163445;
+  --accent-950: #0d212d;
+  --hero-stop-1: #163d54;
+  --hero-stop-2: #225470;
+  --hero-stop-3: #5c89a3;
+  --hero-stop-4: #bfd5e2;
+  --hero-dark-1: #091a26;
+  --hero-dark-2: #102c40;
+  --hero-dark-3: #0d202e;
+}
+
+:root[data-accent-theme="rose"] {
+  --accent-50: #fdf2f3;
+  --accent-100: #fce5e7;
+  --accent-200: #f9cdd2;
+  --accent-300: #f4a4ae;
+  --accent-400: #ea7080;
+  --accent-500: #d44257;
+  --accent-600: #b82d43;
+  --accent-700: #9a2237;
+  --accent-800: #811f32;
+  --accent-900: #6e1e2e;
+  --accent-950: #3d0c16;
+  --hero-stop-1: #4b2030;
+  --hero-stop-2: #662e42;
+  --hero-stop-3: #996a7a;
+  --hero-stop-4: #d8c2ca;
+  --hero-dark-1: #200d15;
+  --hero-dark-2: #341622;
+  --hero-dark-3: #221018;
+}
+
+:root[data-accent-theme="amber"] {
+  --accent-50: #fdf8ef;
+  --accent-100: #faedd6;
+  --accent-200: #f3d7ab;
+  --accent-300: #e9b975;
+  --accent-400: #de943e;
+  --accent-500: #c87622;
+  --accent-600: #a85b18;
+  --accent-700: #884516;
+  --accent-800: #6e3718;
+  --accent-900: #5a2e16;
+  --accent-950: #321608;
+  --hero-stop-1: #4a331a;
+  --hero-stop-2: #664825;
+  --hero-stop-3: #9b805c;
+  --hero-stop-4: #dad0be;
+  --hero-dark-1: #1f160c;
+  --hero-dark-2: #332413;
+  --hero-dark-3: #21190f;
+}
+
+/* Superfície Ice-Mist (Claro) */
+:root {
+  --surface-canvas: #eef3f4;
+  --surface-card: #ffffff;
+  --surface-subtle: #f4f8f9;
+  --surface-elevated: #ffffff;
+  --border-hairline: #dce6e9;
+  --border-strong: #c2d3d8;
+  color-scheme: light;
+}
+
+/* Superfície Deep Ocean Slate (Escuro) */
+.dark {
+  --surface-canvas: #0b1317;
+  --surface-card: #121e24;
+  --surface-subtle: #16252c;
+  --surface-elevated: #1b2d36;
+  --border-hairline: #1f323b;
+  --border-strong: #2c4552;
+  color-scheme: dark;
+}
+
+html.theme-transitioning,
+html.theme-transitioning body,
+html.theme-transitioning * {
+  transition-property: background-color, border-color, color, fill, stroke !important;
+  transition-duration: 180ms !important;
+  transition-timing-function: ease-out !important;
+}
+
+body {
+  font-family: var(--font-sans);
+  background-color: var(--surface-canvas);
+  color: #132028;
+  overflow-x: hidden;
+  @apply antialiased selection:bg-accent-500/20 selection:text-accent-800 dark:selection:text-accent-200;
+}
+
+.dark body {
+  color: #f1f7f9;
+}
+
+h1,
+h2,
+h3,
+h4 {
+  letter-spacing: -0.025em;
+}
+
+@utility font-editorial {
+  font-family: var(--font-serif);
+  font-weight: 400;
+  letter-spacing: -0.015em;
+}
+
+@utility font-mono-numbers {
+  font-family: var(--font-mono);
+  font-variant-numeric: tabular-nums;
+  letter-spacing: -0.025em;
+}
+
+/* Atmospheric Ocean Teal Hero Backdrop */
+.velora-hero-backdrop {
+  background:
+    radial-gradient(1100px 460px at 84% 6%, rgba(16, 48, 59, 0.55), transparent 62%),
+    radial-gradient(900px 400px at 14% 0%, rgba(14, 72, 82, 0.45), transparent 58%),
+    linear-gradient(
+      180deg,
+      var(--hero-stop-1) 0%,
+      var(--hero-stop-2) 32%,
+      var(--hero-stop-3) 68%,
+      var(--hero-stop-4) 90%,
+      var(--surface-canvas) 100%
+    );
+}
+
+.dark .velora-hero-backdrop {
+  background:
+    radial-gradient(980px 420px at 84% 8%, rgba(33, 128, 142, 0.25), transparent 62%),
+    radial-gradient(880px 360px at 14% 0%, rgba(20, 88, 102, 0.32), transparent 58%),
+    linear-gradient(
+      180deg,
+      var(--hero-dark-1) 0%,
+      var(--hero-dark-2) 48%,
+      var(--hero-dark-3) 84%,
+      var(--surface-canvas) 100%
+    );
+}
+
+/* Velora Bento Card Surface */
+.velora-card {
+  background-color: var(--surface-card);
+  border: 1px solid rgba(203, 218, 222, 0.78);
+  border-radius: 1.5rem;
+  box-shadow:
+    0 10px 32px -14px rgba(15, 48, 58, 0.09),
+    0 1px 2px rgba(15, 48, 58, 0.04);
+}
+
+.dark .velora-card {
+  background-color: var(--surface-card);
+  border-color: rgba(255, 255, 255, 0.08);
+  box-shadow: 0 14px 36px -14px rgba(0, 0, 0, 0.55);
+}
+
+/* Velora Frosted Glass KPI & Pill Surfaces */
+.velora-glass {
+  background: rgba(255, 255, 255, 0.14);
+  backdrop-filter: blur(18px);
+  -webkit-backdrop-filter: blur(18px);
+  border: 1px solid rgba(255, 255, 255, 0.24);
+}
+
+.dark .velora-glass {
+  background: rgba(255, 255, 255, 0.07);
+  border-color: rgba(255, 255, 255, 0.13);
+}
+
+/* Velora Dark Spotlight Card ("Central de Atenção") */
+.velora-dark-feature {
+  background:
+    radial-gradient(circle at 86% 18%, rgba(167, 139, 250, 0.24), transparent 48%),
+    radial-gradient(circle at 12% 90%, rgba(20, 184, 166, 0.24), transparent 50%),
+    linear-gradient(155deg, #133540 0%, #1c3148 52%, #112d37 100%);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  border-radius: 1.5rem;
+  box-shadow: 0 18px 40px -16px rgba(8, 28, 36, 0.48);
+}
+
+/* Subtle grid pattern for technical sections */
+.bg-grid-pattern {
+  background-image:
+    linear-gradient(to right, rgba(21, 103, 115, 0.06) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(21, 103, 115, 0.06) 1px, transparent 1px);
+  background-size: 36px 36px;
+}
+
+.dark .bg-grid-pattern {
+  background-image:
+    linear-gradient(to right, rgba(117, 193, 201, 0.06) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(117, 193, 201, 0.06) 1px, transparent 1px);
+}
+
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
