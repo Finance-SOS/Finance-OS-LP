@@ -127,48 +127,84 @@ export const FaqAndCta: React.FC = () => {
 
       {/* Footer */}
       <footer className="border-t border-[var(--border-hairline)] bg-[var(--surface-card)]">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10 flex flex-col md:flex-row items-center justify-between gap-6">
-          <div className="flex items-center gap-3">
-            <span className="w-9 h-9 rounded-full bg-accent-700 text-white flex items-center justify-center shadow-sm">
-              <Wallet className="w-4.5 h-4.5" />
-            </span>
-            <div>
-              <span className="block text-sm font-semibold text-slate-900 dark:text-white">
-                Finanças · Finance OS v3.0
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10 space-y-6">
+          <div className="flex flex-col md:flex-row items-center justify-between gap-6">
+            <div className="flex items-center gap-3">
+              <span className="w-9 h-9 rounded-full bg-accent-700 text-white flex items-center justify-center shadow-sm">
+                <Wallet className="w-4.5 h-4.5" />
               </span>
-              <span className="block text-xs text-slate-500 dark:text-slate-400">
-                Controle financeiro pessoal em Bento Grid Ocean Teal
-              </span>
+              <div>
+                <span className="block text-sm font-semibold text-slate-900 dark:text-white">
+                  Finanças · Finance OS v3.0
+                </span>
+                <span className="block text-xs text-slate-500 dark:text-slate-400">
+                  Controle financeiro pessoal em Bento Grid Ocean Teal
+                </span>
+              </div>
+            </div>
+
+            <div className="flex flex-wrap items-center justify-center gap-5 text-xs font-medium text-slate-600 dark:text-slate-300">
+              <a href="#preview" className="hover:text-accent-600 dark:hover:text-accent-300">
+                Preview
+              </a>
+              <a href="#funcionalidades" className="hover:text-accent-600 dark:hover:text-accent-300">
+                Recursos
+              </a>
+              <a href="#seguranca" className="hover:text-accent-600 dark:hover:text-accent-300">
+                Segurança &amp; LGPD
+              </a>
+              <a href="#como-funciona" className="hover:text-accent-600 dark:hover:text-accent-300">
+                Como Funciona
+              </a>
+              <a
+                href={APP_URL}
+                target="_blank"
+                rel="noreferrer"
+                className="inline-flex items-center gap-1 font-semibold text-accent-700 dark:text-accent-300 hover:underline"
+              >
+                {APP_DISPLAY_DOMAIN}
+                <ArrowUpRight className="w-3 h-3" />
+              </a>
             </div>
           </div>
 
-          <div className="flex flex-wrap items-center justify-center gap-5 text-xs font-medium text-slate-600 dark:text-slate-300">
-            <a href="#preview" className="hover:text-accent-600 dark:hover:text-accent-300">
-              Preview
-            </a>
-            <a href="#funcionalidades" className="hover:text-accent-600 dark:hover:text-accent-300">
-              Recursos
-            </a>
-            <a href="#seguranca" className="hover:text-accent-600 dark:hover:text-accent-300">
-              Segurança &amp; LGPD
-            </a>
-            <a href="#como-funciona" className="hover:text-accent-600 dark:hover:text-accent-300">
-              Como Funciona
-            </a>
-            <a
-              href={APP_URL}
-              target="_blank"
-              rel="noreferrer"
-              className="inline-flex items-center gap-1 font-semibold text-accent-700 dark:text-accent-300 hover:underline"
-            >
-              {APP_DISPLAY_DOMAIN}
-              <ArrowUpRight className="w-3 h-3" />
-            </a>
+          <div className="pt-5 border-t border-[var(--border-hairline)] flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-slate-500 dark:text-slate-400">
+            <div className="flex flex-wrap items-center justify-center gap-4">
+              <a
+                href={`${APP_URL}sobre`}
+                target="_blank"
+                rel="noreferrer"
+                className="hover:text-accent-600 dark:hover:text-accent-300 transition-colors"
+              >
+                Sobre
+              </a>
+              <a
+                href={`${APP_URL}privacidade`}
+                target="_blank"
+                rel="noreferrer"
+                className="hover:text-accent-600 dark:hover:text-accent-300 transition-colors"
+              >
+                Privacidade
+              </a>
+              <a
+                href={`${APP_URL}cookies`}
+                target="_blank"
+                rel="noreferrer"
+                className="hover:text-accent-600 dark:hover:text-accent-300 transition-colors"
+              >
+                Cookies
+              </a>
+              <a
+                href={`${APP_URL}termos`}
+                target="_blank"
+                rel="noreferrer"
+                className="hover:text-accent-600 dark:hover:text-accent-300 transition-colors"
+              >
+                Termos de Uso
+              </a>
+            </div>
+            <p>© {new Date().getFullYear()} Finance OS · Todos os direitos reservados</p>
           </div>
-
-          <p className="text-xs text-slate-500 dark:text-slate-400">
-            © {new Date().getFullYear()} Finance OS · Todos os direitos reservados
-          </p>
         </div>
       </footer>
     </>

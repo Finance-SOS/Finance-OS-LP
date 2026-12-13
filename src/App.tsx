@@ -6,18 +6,25 @@ import { ThemeShowcase } from './components/ThemeShowcase';
 import { SecuritySection } from './components/SecuritySection';
 import { HowItWorksSection } from './components/HowItWorksSection';
 import { FaqAndCta } from './components/FaqAndCta';
-import type { AccentThemeId } from './lib/themes';
+import { ACCENT_PRESETS, type AccentThemeId } from './lib/themes';
+
+const VALID_ACCENTS = new Set<AccentThemeId>(ACCENT_PRESETS.map((p) => p.id));
 
 export const App: React.FC = () => {
   const [isDark, setIsDark] = useState<boolean>(() => {
     if (typeof window === 'undefined') return false;
-    return localStorage.getItem('finance-os-lp-theme') === 'dark';
+    const saved = localStorage.getItem('finance-os-lp-theme');
+    if (saved === 'dark') return true;
+    if (saved === 'light') return false;
+    return typeof window.matchMedia === 'function'
+      ? window.matchMedia('(prefers-color-scheme: dark)').matches
+      : false;
   });
 
   const [accentTheme, setAccentTheme] = useState<AccentThemeId>(() => {
     if (typeof window === 'undefined') return 'teal';
     const saved = localStorage.getItem('finance-os-lp-accent') as AccentThemeId | null;
-    return saved || 'teal';
+    return saved && VALID_ACCENTS.has(saved) ? saved : 'teal';
   });
 
   useEffect(() => {
@@ -36,7 +43,13 @@ export const App: React.FC = () => {
   useEffect(() => {
     document.documentElement.setAttribute('data-accent-theme', accentTheme);
     localStorage.setItem('finance-os-lp-accent', accentTheme);
-  }, [accentTheme]);
+
+    const metaTheme = document.querySelector('meta[name="theme-color"]');
+    if (metaTheme) {
+      const preset = ACCENT_PRESETS.find((p) => p.id === accentTheme);
+      metaTheme.setAttribute('content', isDark ? '#081a21' : preset?.hex ?? '#156773');
+    }
+  }, [accentTheme, isDark]);
 
   return (
     <div className="min-h-screen flex flex-col">

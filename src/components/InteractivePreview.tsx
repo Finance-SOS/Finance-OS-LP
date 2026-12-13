@@ -1,4 +1,4 @@
-import React, { useState, useMemo } from 'react';
+import React, { useState, useMemo, useEffect, useRef } from 'react';
 import {
   Wallet,
   Receipt,
@@ -217,6 +217,19 @@ const formatBRL = (value: number, hidden: boolean) => {
   });
 };
 
+const INITIAL_BOT_MESSAGES: DemoBotMessage[] = [
+  {
+    id: 'welcome',
+    role: 'bot',
+    text: 'Olá! Sou o Assistente Financeiro 100% local. Consulto seus dados reais do painel sem enviar nada para fora do dispositivo.',
+    bullets: [
+      'Consulte: "Resumo do mês" ou "Quais contas vencem em breve?"',
+      'Lance por texto: "Gastei 45,90 no iFood hoje"',
+      'Simule: "Posso comprar um celular de 2400 em 12x?"',
+    ],
+  },
+];
+
 export const InteractivePreview: React.FC = () => {
   const [activeTab, setActiveTab] = useState<PreviewTab>('dashboard');
   const [privacyMode, setPrivacyMode] = useState(false);
@@ -225,6 +238,9 @@ export const InteractivePreview: React.FC = () => {
   const [selectedCategory, setSelectedCategory] = useState<string>('moradia');
   const [invoices, setInvoices] = useState<DemoInvoice[]>(INITIAL_INVOICES);
   const [lastUndoId, setLastUndoId] = useState<string | null>(null);
+
+  const alertsContainerRef = useRef<HTMLDivElement | null>(null);
+  const botScrollRef = useRef<HTMLDivElement | null>(null);
 
   // Future Purchase Simulator state
   const [simPrice, setSimPrice] = useState<number>(3600);
@@ -235,18 +251,36 @@ export const InteractivePreview: React.FC = () => {
 
   // Local Financial Assistant interactive demo state
   const [botInput, setBotInput] = useState('');
-  const [botMessages, setBotMessages] = useState<DemoBotMessage[]>([
-    {
-      id: 'welcome',
-      role: 'bot',
-      text: 'Olá! Sou o Assistente Financeiro 100% local. Consulto seus dados reais do painel sem enviar nada para fora do dispositivo.',
-      bullets: [
-        'Consulte: "Resumo do mês" ou "Quais contas vencem em breve?"',
-        'Lance por texto: "Gastei 45,90 no iFood hoje"',
-        'Simule: "Posso comprar um celular de 2400 em 12x?"',
-      ],
-    },
-  ]);
+  const [botMessages, setBotMessages] = useState<DemoBotMessage[]>(INITIAL_BOT_MESSAGES);
+
+  useEffect(() => {
+    if (!showAlerts) return;
+    const onKeyDown = (e: KeyboardEvent) => {
+      if (e.key === 'Escape') setShowAlerts(false);
+    };
+    const onPointerDown = (e: MouseEvent) => {
+      if (
+        alertsContainerRef.current &&
+        !alertsContainerRef.current.contains(e.target as Node)
+      ) {
+        setShowAlerts(false);
+      }
+    };
+    window.addEventListener('keydown', onKeyDown);
+    document.addEventListener('mousedown', onPointerDown);
+    return () => {
+      window.removeEventListener('keydown', onKeyDown);
+      document.removeEventListener('mousedown', onPointerDown);
+    };
+  }, [showAlerts]);
+
+  useEffect(() => {
+    if (activeTab !== 'assistente') return;
+    const container = botScrollRef.current;
+    if (container) {
+      container.scrollTo({ top: container.scrollHeight, behavior: 'smooth' });
+    }
+  }, [botMessages, activeTab]);
 
   const baseIncome = 9800;
   const carryover = 1650;
@@ -514,7 +548,7 @@ export const InteractivePreview: React.FC = () => {
             </div>
 
             {/* Right App Controls: Caixa Pill, Privacy Eye, Alerts Bell */}
-            <div className="flex items-center gap-2 relative">
+            <div ref={alertsContainerRef} className="flex items-center gap-2 relative">
               <div
                 className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full velora-glass text-white text-xs"
                 title="Saldo real acumulado até hoje (receitas vencidas − faturas pagas)"
@@ -1275,14 +1309,27 @@ export const InteractivePreview: React.FC = () => {
                       </p>
                     </div>
                   </div>
-                  <span className="inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-emerald-50 dark:bg-emerald-500/15 text-emerald-700 dark:text-emerald-300 text-[11px] font-semibold">
-                    <ShieldCheck className="w-3.5 h-3.5" />
-                    100% Offline
-                  </span>
+                  <div className="flex items-center gap-2">
+                    {botMessages.length > 1 && (
+                      <button
+                        type="button"
+                        onClick={() => setBotMessages(INITIAL_BOT_MESSAGES)}
+                        title="Reiniciar conversa demo"
+                        className="inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-slate-100 dark:bg-white/8 hover:bg-slate-200/80 dark:hover:bg-white/14 text-slate-600 dark:text-slate-300 text-[11px] font-medium transition-colors cursor-pointer"
+                      >
+                        <RotateCcw className="w-3 h-3" />
+                        Limpar
+                      </button>
+                    )}
+                    <span className="inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-emerald-50 dark:bg-emerald-500/15 text-emerald-700 dark:text-emerald-300 text-[11px] font-semibold">
+                      <ShieldCheck className="w-3.5 h-3.5" />
+                      100% Offline
+                    </span>
+                  </div>
                 </div>
 
                 {/* Chat Messages */}
-                <div className="space-y-3 max-h-72 overflow-y-auto pr-1">
+                <div ref={botScrollRef} className="space-y-3 max-h-72 overflow-y-auto pr-1">
                   {botMessages.map((msg) => (
                     <div
                       key={msg.id}
