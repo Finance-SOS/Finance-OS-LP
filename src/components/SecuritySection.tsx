@@ -21,9 +21,9 @@ const PILLARS = [
     title: 'Autenticação & Anti-Força Bruta',
     points: [
       'Senhas protegidas com hash criptográfico irreversível e política de senha forte',
+      'Integração nativa com o Gerenciador de Senhas do Google (Android Credential Manager & Web)',
       'Sessões autenticadas com encerramento remoto de todos os dispositivos conectados',
-      'Bloqueio automático contra tentativas repetidas de invasão no login',
-      'Recuperação de senha segura por código temporário (OTP) de 6 dígitos',
+      'Bloqueio atômico contra força bruta e recuperação segura por código OTP de 6 dígitos',
     ],
   },
   {
@@ -31,9 +31,9 @@ const PILLARS = [
     title: 'Privacidade & Proteção de Dados',
     points: [
       'Isolamento estrito dos seus dados financeiros — só você acessa sua conta',
+      'Assistente Financeiro 100% local no dispositivo, sem envio de mensagens para IA externa',
       'Criptografia AES-256-GCM para informações sensíveis de perfil e anotações',
-      'Comunicação 100% criptografada em trânsito via HTTPS/HSTS e cabeçalhos rígidos',
-      'Limpeza completa do cache local do navegador ao sair da sua conta',
+      'Limpeza completa do cache local e do histórico do Assistente ao sair da sua conta',
     ],
   },
   {
@@ -50,10 +50,10 @@ const PILLARS = [
     icon: DatabaseZap,
     title: 'Confiabilidade & Disponibilidade',
     points: [
-      'Reconexão automática e recuperação inteligente contra oscilações de rede',
+      'Reconexão automática, retry por domínio e recuperação inteligente contra oscilações de rede',
       'Anexos otimizados com visualização segura e exportação protegida de planilhas',
       'Logs estruturados sem exposição de dados pessoais identificáveis (PII)',
-      'Rotinas automatizadas de backup e auditoria contínua da plataforma',
+      'Rotinas automatizadas de backup, CI de segurança e auditoria contínua (0 vulnerabilidades)',
     ],
   },
 ];

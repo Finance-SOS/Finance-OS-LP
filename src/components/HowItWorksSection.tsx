@@ -4,6 +4,7 @@ import {
   FileUp,
   Smartphone,
   ArrowUpRight,
+  Bot,
   Calculator,
   StickyNote,
   FolderKanban,
@@ -11,6 +12,7 @@ import {
   Search,
   Printer,
   Globe,
+  KeyRound,
 } from 'lucide-react';
 import { APP_URL, APP_DISPLAY_DOMAIN } from '../lib/themes';
 
@@ -25,20 +27,22 @@ const STEPS = [
   {
     number: '02',
     icon: FileUp,
-    title: 'Importe extratos ou lance em 1 toque',
+    title: 'Importe extratos ou lance pelo Assistente',
     description:
-      'Traga faturas em CSV ou OFX com categorização automática, ou cadastre despesas fixas, parceladas e receitas usando atalhos rápidos.',
+      'Traga faturas em CSV ou OFX com categorização automática, use atalhos rápidos ou envie uma mensagem ao Assistente Local (ex.: "Gastei 45,90 no iFood").',
   },
   {
     number: '03',
     icon: Smartphone,
-    title: 'Instale como app e sincronize tudo',
+    title: 'Use no PWA ou no App Android nativo',
     description:
-      'Adicione à tela inicial do celular (iOS ou Android) como PWA. Use até sem internet e acompanhe seu Caixa ao vivo em qualquer lugar.',
+      'Instale como PWA no iOS/Desktop ou use o aplicativo Android nativo (offline-first com Gerenciador de Senhas do Google) e acompanhe seu Caixa sincronizado em tempo real.',
   },
 ];
 
 const EXTRAS = [
+  { icon: Bot, label: 'Assistente 100% Local' },
+  { icon: KeyRound, label: 'Google Password Manager' },
   { icon: Search, label: 'Busca Global (Ctrl+K)' },
   { icon: Calculator, label: 'Calculadora integrada' },
   { icon: StickyNote, label: 'Bloco de notas financeiras' },
@@ -67,8 +71,8 @@ export const HowItWorksSection: React.FC = () => {
             </h2>
 
             <p className="text-base text-slate-600 dark:text-slate-300 leading-relaxed max-w-2xl">
-              Sem downloads pesados ou configurações complicadas. O Finance OS roda direto no
-              navegador e se transforma em aplicativo no seu celular com experiência fluida.
+              Use direto no navegador, instale como PWA ou rode o app Android nativo com abertura
+              instantânea offline-first e experiência fluida em qualquer tela.
             </p>
 
             <div className="space-y-3.5 pt-2">
@@ -129,15 +133,15 @@ export const HowItWorksSection: React.FC = () => {
               <div className="mt-6 grid grid-cols-3 gap-2 text-center">
                 <div className="velora-glass rounded-2xl p-3">
                   <span className="block text-lg font-semibold font-mono-numbers">Desktop</span>
-                  <span className="text-[10.5px] text-white/70">Chrome · Edge · Safari</span>
+                  <span className="text-[10.5px] text-white/70">Web &amp; PWA</span>
                 </div>
                 <div className="velora-glass rounded-2xl p-3">
                   <span className="block text-lg font-semibold font-mono-numbers">Mobile</span>
-                  <span className="text-[10.5px] text-white/70">PWA iOS &amp; Android</span>
+                  <span className="text-[10.5px] text-white/70">APK Android · PWA iOS</span>
                 </div>
                 <div className="velora-glass rounded-2xl p-3">
                   <span className="block text-lg font-semibold font-mono-numbers">Offline</span>
-                  <span className="text-[10.5px] text-white/70">Fila automática</span>
+                  <span className="text-[10.5px] text-white/70">Bundle &amp; Fila local</span>
                 </div>
               </div>
 

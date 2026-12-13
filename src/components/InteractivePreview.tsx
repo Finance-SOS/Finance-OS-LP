@@ -20,9 +20,36 @@ import {
   Clock,
   ArrowUpRight,
   RotateCcw,
+  Bot,
+  Send,
+  ShieldCheck,
 } from 'lucide-react';
 
-type PreviewTab = 'dashboard' | 'faturas' | 'compras' | 'metas';
+type PreviewTab = 'dashboard' | 'faturas' | 'compras' | 'metas' | 'assistente';
+
+interface DemoBotDraft {
+  title: string;
+  category: string;
+  categoryColor: string;
+  amount: number;
+  paid: boolean;
+  saved?: boolean;
+}
+
+interface DemoBotMessage {
+  id: string;
+  role: 'user' | 'bot';
+  text: string;
+  bullets?: string[];
+  draft?: DemoBotDraft;
+  simulation?: {
+    total: number;
+    installments: number;
+    monthly: number;
+    commitmentPct: number;
+    safe: boolean;
+  };
+}
 
 interface DemoInvoice {
   id: string;
@@ -206,6 +233,21 @@ export const InteractivePreview: React.FC = () => {
   // Savings Goal interactive blocks (12 demo envelopes)
   const [checkedEnvelopes, setCheckedEnvelopes] = useState<number[]>([1, 2, 3, 4, 5, 7, 8]);
 
+  // Local Financial Assistant interactive demo state
+  const [botInput, setBotInput] = useState('');
+  const [botMessages, setBotMessages] = useState<DemoBotMessage[]>([
+    {
+      id: 'welcome',
+      role: 'bot',
+      text: 'Olá! Sou o Assistente Financeiro 100% local. Consulto seus dados reais do painel sem enviar nada para fora do dispositivo.',
+      bullets: [
+        'Consulte: "Resumo do mês" ou "Quais contas vencem em breve?"',
+        'Lance por texto: "Gastei 45,90 no iFood hoje"',
+        'Simule: "Posso comprar um celular de 2400 em 12x?"',
+      ],
+    },
+  ]);
+
   const baseIncome = 9800;
   const carryover = 1650;
   const totalIncome = baseIncome + carryover;
@@ -250,6 +292,149 @@ export const InteractivePreview: React.FC = () => {
     );
   };
 
+  const handleBotPrompt = (rawPrompt: string) => {
+    const prompt = rawPrompt.trim();
+    if (!prompt) return;
+
+    const lower = prompt.toLowerCase();
+    const userMsg: DemoBotMessage = {
+      id: `u-${Date.now()}`,
+      role: 'user',
+      text: prompt,
+    };
+
+    let reply: DemoBotMessage;
+
+    const expenseMatch = prompt.match(/(?:gastei|paguei|comprei|lance|lançar)\s+(?:r\$\s*)?(\d+(?:[.,]\d{1,2})?)\s*(?:reais)?\s*(?:no|na|em|com|de)?\s*(.+)?/i);
+
+    if (expenseMatch) {
+      const parsedAmount = Number(expenseMatch[1].replace(',', '.'));
+      const rawDesc = (expenseMatch[2] || 'Despesa rápida').replace(/\b(hoje|ontem|no pix|pix|no cartão|cartão)\b/gi, '').trim();
+      const title = rawDesc
+        ? rawDesc.charAt(0).toUpperCase() + rawDesc.slice(1)
+        : 'iFood Delivery';
+      const isFood = /ifood|mercado|almo[cç]o|jantar|caf[eé]|lanche|restaurante|padaria/i.test(lower);
+      const isTransport = /uber|gasolina|combust|99|estacionamento/i.test(lower);
+      const category = isFood ? 'Alimentação' : isTransport ? 'Transporte' : 'Lazer';
+      const categoryColor = isFood ? '#f97316' : isTransport ? '#3b82f6' : '#ec4899';
+
+      reply = {
+        id: `b-${Date.now() + 1}`,
+        role: 'bot',
+        text: 'Preparei o lançamento abaixo. Revise os dados e clique em confirmar para atualizar seu Caixa ao vivo:',
+        draft: {
+          title,
+          category,
+          categoryColor,
+          amount: Number.isFinite(parsedAmount) && parsedAmount > 0 ? parsedAmount : 45.9,
+          paid: /pix|hoje|paguei/i.test(lower),
+        },
+      };
+    } else if (/simular|posso comprar|parcel/i.test(lower)) {
+      const nums = prompt.match(/\d+(?:[.,]\d+)?/g) || [];
+      const total = nums[0] ? Number(nums[0].replace('.', '').replace(',', '.')) : 2400;
+      const instMatch = prompt.match(/(\d+)\s*x/i);
+      const installments = instMatch ? Math.max(1, Math.min(48, Number(instMatch[1]))) : 12;
+      const safeTotal = Number.isFinite(total) && total > 0 ? total : 2400;
+      const monthly = safeTotal / installments;
+      const commitmentPct = Math.round(((totalExpenses + monthly) / totalIncome) * 100);
+
+      reply = {
+        id: `b-${Date.now() + 1}`,
+        role: 'bot',
+        text:
+          commitmentPct <= 75
+            ? 'Simulação concluída: essa compra cabe com folga no seu orçamento mensal!'
+            : commitmentPct <= 85
+            ? 'Atenção: a compra cabe, mas deixa sua margem mensal mais apertada.'
+            : 'Alerta: essa compra ultrapassa 85% da renda comprometida. Vale aumentar as parcelas ou adiar.',
+        simulation: {
+          total: safeTotal,
+          installments,
+          monthly,
+          commitmentPct,
+          safe: commitmentPct <= 85,
+        },
+      };
+    } else if (/vencer|pendente|aberto|contas/i.test(lower)) {
+      const pendingList = invoices.filter((i) => !i.paid);
+      reply = {
+        id: `b-${Date.now() + 1}`,
+        role: 'bot',
+        text:
+          pendingList.length === 0
+            ? 'Parabéns! Todas as faturas deste período já estão quitadas.'
+            : `Você tem ${pendingList.length} fatura(s) em aberto somando ${formatBRL(pendingTotal, privacyMode)}:`,
+        bullets: pendingList.map(
+          (item) => `${item.title} (${item.dueDate}) — ${formatBRL(item.amount, privacyMode)}`
+        ),
+      };
+    } else if (/dica|econom/i.test(lower)) {
+      reply = {
+        id: `b-${Date.now() + 1}`,
+        role: 'bot',
+        text: `Sua taxa atual de poupança está em ${savingsRate}%. Algumas ações rápidas com base nos seus lançamentos:`,
+        bullets: [
+          `Moradia e Alimentação concentram a maior fatia do mês — definir um teto mensal ajuda a manter o ritmo.`,
+          `Ao encerrar o parcelamento do Notebook, você libera ${formatBRL(690, privacyMode)}/mês direto para sua reserva.`,
+          `Use a aba Metas para direcionar parte do Caixa livre (${formatBRL(totalIncome - totalExpenses, privacyMode)}) em blocos.`,
+        ],
+      };
+    } else {
+      reply = {
+        id: `b-${Date.now() + 1}`,
+        role: 'bot',
+        text: `Aqui está o resumo ao vivo de Dezembro/2026 (processado 100% localmente):`,
+        bullets: [
+          `Caixa real hoje: ${formatBRL(cashBalance, privacyMode)}`,
+          `Receitas + saldo anterior: ${formatBRL(totalIncome, privacyMode)}`,
+          `Total em faturas: ${formatBRL(totalExpenses, privacyMode)} (${paidCount}/${invoices.length} quitadas)`,
+          `Margem livre estimada: ${formatBRL(totalIncome - totalExpenses, privacyMode)} (${savingsRate}%)`,
+        ],
+      };
+    }
+
+    setBotMessages((prev) => [...prev.slice(-4), userMsg, reply]);
+    setBotInput('');
+  };
+
+  const confirmBotDraft = (msgId: string) => {
+    const target = botMessages.find((m) => m.id === msgId);
+    if (!target?.draft || target.draft.saved) return;
+
+    const draft = target.draft;
+    const newInvoice: DemoInvoice = {
+      id: `bot-${Date.now()}`,
+      title: draft.title,
+      category: draft.category,
+      categoryColor: draft.categoryColor,
+      kind: 'Avulsa',
+      dueDate: 'Hoje',
+      amount: draft.amount,
+      paid: draft.paid,
+    };
+
+    setInvoices((prev) => [newInvoice, ...prev]);
+    setLastUndoId(newInvoice.id);
+    setBotMessages((prev) =>
+      prev.map((m) =>
+        m.id === msgId && m.draft
+          ? { ...m, draft: { ...m.draft, saved: true } }
+          : m
+      )
+    );
+  };
+
+  const toggleBotDraftPaid = (msgId: string) => {
+    setBotMessages((prev) =>
+      prev.map((m) =>
+        m.id === msgId && m.draft && !m.draft.saved
+          ? { ...m, draft: { ...m.draft, paid: !m.draft.paid } }
+          : m
+      )
+    );
+  };
+
   const monthlyInstallment = simPrice / simInstallments;
   const projectedCommitment = Math.round(((totalExpenses + monthlyInstallment) / totalIncome) * 100);
   const activeCat = CATEGORY_DATA.find((c) => c.key === selectedCategory) ?? CATEGORY_DATA[0];
@@ -265,7 +450,7 @@ export const InteractivePreview: React.FC = () => {
       <div className="flex items-center justify-center mb-3">
         <span className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-black/20 border border-white/15 text-[11px] font-medium text-white/85 backdrop-blur-md">
           <Sparkles className="w-3 h-3 text-emerald-300" />
-          Preview interativo — clique nas abas, faturas, olho de privacidade ou metas
+          Preview interativo — teste o Painel, Faturas, Metas ou converse com o Assistente Local
         </span>
       </div>
 
@@ -303,6 +488,7 @@ export const InteractivePreview: React.FC = () => {
                   { id: 'faturas', label: 'Faturas', icon: Receipt },
                   { id: 'compras', label: 'Compras', icon: ShoppingBag },
                   { id: 'metas', label: 'Metas', icon: PiggyBank },
+                  { id: 'assistente', label: 'Assistente', icon: Bot },
                 ] as const
               ).map((tab) => {
                 const Icon = tab.icon;
@@ -1067,6 +1253,206 @@ export const InteractivePreview: React.FC = () => {
                     </button>
                   );
                 })}
+              </div>
+            </div>
+          )}
+
+          {/* TAB 5: ASSISTENTE FINANCEIRO 100% LOCAL */}
+          {activeTab === 'assistente' && (
+            <div className="grid grid-cols-1 lg:grid-cols-12 gap-4">
+              <div className="lg:col-span-8 velora-card p-5 flex flex-col justify-between gap-4">
+                <div className="flex flex-wrap items-center justify-between gap-2 pb-3 border-b border-slate-100 dark:border-white/8">
+                  <div className="flex items-center gap-2.5">
+                    <span className="w-9 h-9 rounded-xl bg-accent-600 text-white flex items-center justify-center shadow-xs">
+                      <Bot className="w-4.5 h-4.5" />
+                    </span>
+                    <div>
+                      <h3 className="text-sm font-semibold text-slate-900 dark:text-white">
+                        Assistente Financeiro Local
+                      </h3>
+                      <p className="text-[11px] text-slate-500 dark:text-slate-400">
+                        Processado 100% no dispositivo · Zero API key · Privacidade total
+                      </p>
+                    </div>
+                  </div>
+                  <span className="inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-emerald-50 dark:bg-emerald-500/15 text-emerald-700 dark:text-emerald-300 text-[11px] font-semibold">
+                    <ShieldCheck className="w-3.5 h-3.5" />
+                    100% Offline
+                  </span>
+                </div>
+
+                {/* Chat Messages */}
+                <div className="space-y-3 max-h-72 overflow-y-auto pr-1">
+                  {botMessages.map((msg) => (
+                    <div
+                      key={msg.id}
+                      className={`flex ${msg.role === 'user' ? 'justify-end' : 'justify-start'}`}
+                    >
+                      <div
+                        className={`max-w-[90%] rounded-2xl px-3.5 py-2.5 text-xs leading-relaxed ${
+                          msg.role === 'user'
+                            ? 'bg-accent-600 text-white rounded-br-md'
+                            : 'bg-[var(--surface-subtle)] border border-[var(--border-hairline)] text-slate-700 dark:text-slate-200 rounded-bl-md'
+                        }`}
+                      >
+                        <p>{msg.text}</p>
+
+                        {msg.bullets && msg.bullets.length > 0 && (
+                          <ul className="mt-2 space-y-1 text-[11.5px] text-slate-600 dark:text-slate-300">
+                            {msg.bullets.map((b) => (
+                              <li key={b} className="flex items-start gap-1.5">
+                                <span className="w-1.5 h-1.5 rounded-full bg-accent-500 mt-1.5 shrink-0" />
+                                <span>{b}</span>
+                              </li>
+                            ))}
+                          </ul>
+                        )}
+
+                        {msg.draft && (
+                          <div className="mt-2.5 p-3 rounded-xl bg-white dark:bg-[#132128] border border-slate-200 dark:border-white/12 space-y-2">
+                            <div className="flex items-center justify-between gap-2">
+                              <div className="flex items-center gap-2 min-w-0">
+                                <span
+                                  className="w-2.5 h-2.5 rounded-full shrink-0"
+                                  style={{ backgroundColor: msg.draft.categoryColor }}
+                                />
+                                <span className="font-semibold text-slate-900 dark:text-white truncate">
+                                  {msg.draft.title}
+                                </span>
+                              </div>
+                              <span className="font-mono-numbers font-semibold text-slate-900 dark:text-white">
+                                {formatBRL(msg.draft.amount, privacyMode)}
+                              </span>
+                            </div>
+                            <div className="flex flex-wrap items-center justify-between gap-2 pt-1">
+                              <button
+                                type="button"
+                                disabled={msg.draft.saved}
+                                onClick={() => toggleBotDraftPaid(msg.id)}
+                                className={`inline-flex items-center gap-1 px-2.5 py-1 rounded-full text-[11px] font-semibold transition-colors cursor-pointer disabled:cursor-default ${
+                                  msg.draft.paid
+                                    ? 'bg-emerald-50 dark:bg-emerald-500/15 text-emerald-700 dark:text-emerald-300'
+                                    : 'bg-amber-50 dark:bg-amber-500/15 text-amber-700 dark:text-amber-300'
+                                }`}
+                              >
+                                {msg.draft.paid ? (
+                                  <>
+                                    <Check className="w-3 h-3" /> Pago
+                                  </>
+                                ) : (
+                                  <>
+                                    <Clock className="w-3 h-3" /> Pendente
+                                  </>
+                                )}
+                              </button>
+
+                              {msg.draft.saved ? (
+                                <span className="inline-flex items-center gap-1 text-[11px] font-semibold text-emerald-600 dark:text-emerald-400">
+                                  <CheckCircle2 className="w-3.5 h-3.5" />
+                                  Lançado no painel!
+                                </span>
+                              ) : (
+                                <button
+                                  type="button"
+                                  onClick={() => confirmBotDraft(msg.id)}
+                                  className="inline-flex items-center gap-1 px-3 py-1 rounded-full bg-accent-600 hover:bg-accent-700 text-white text-[11px] font-semibold cursor-pointer transition-colors"
+                                >
+                                  <Check className="w-3 h-3" />
+                                  Confirmar lançamento
+                                </button>
+                              )}
+                            </div>
+                          </div>
+                        )}
+
+                        {msg.simulation && (
+                          <div className="mt-2.5 p-3 rounded-xl bg-white dark:bg-[#132128] border border-slate-200 dark:border-white/12 flex flex-wrap items-center justify-between gap-2">
+                            <div>
+                              <span className="block text-[11px] text-slate-500 dark:text-slate-400">
+                                {msg.simulation.installments}x de{' '}
+                                {formatBRL(msg.simulation.monthly, privacyMode)}
+                              </span>
+                              <span className="text-xs font-semibold text-slate-900 dark:text-white">
+                                Comprometimento projetado: {msg.simulation.commitmentPct}%
+                              </span>
+                            </div>
+                            <span
+                              className={`px-2.5 py-1 rounded-full text-[11px] font-semibold ${
+                                msg.simulation.safe
+                                  ? 'bg-emerald-50 dark:bg-emerald-500/15 text-emerald-700 dark:text-emerald-300'
+                                  : 'bg-rose-50 dark:bg-rose-500/15 text-rose-700 dark:text-rose-300'
+                              }`}
+                            >
+                              {msg.simulation.safe ? 'Orçamento saudável' : 'Acima de 85%'}
+                            </span>
+                          </div>
+                        )}
+                      </div>
+                    </div>
+                  ))}
+                </div>
+
+                {/* Input bar */}
+                <form
+                  onSubmit={(e) => {
+                    e.preventDefault();
+                    handleBotPrompt(botInput);
+                  }}
+                  className="flex items-center gap-2 pt-2 border-t border-slate-100 dark:border-white/8"
+                >
+                  <input
+                    type="text"
+                    value={botInput}
+                    onChange={(e) => setBotInput(e.target.value)}
+                    placeholder='Ex.: "Gastei 45,90 no iFood hoje" ou "Resumo do mês"'
+                    className="flex-1 px-3.5 py-2 rounded-full bg-[var(--surface-subtle)] border border-[var(--border-hairline)] text-xs text-slate-900 dark:text-white placeholder:text-slate-400 focus:outline-none focus:border-accent-500"
+                  />
+                  <button
+                    type="submit"
+                    aria-label="Enviar mensagem ao assistente"
+                    className="inline-flex items-center gap-1.5 px-4 py-2 rounded-full bg-accent-600 hover:bg-accent-700 text-white text-xs font-semibold transition-colors cursor-pointer shrink-0"
+                  >
+                    <Send className="w-3.5 h-3.5" />
+                    <span className="hidden sm:inline">Enviar</span>
+                  </button>
+                </form>
+              </div>
+
+              {/* Quick Prompts Side Panel */}
+              <div className="lg:col-span-4 velora-dark-feature p-5 text-white flex flex-col justify-between gap-4">
+                <div>
+                  <span className="text-[11px] font-semibold uppercase tracking-wider text-teal-200/90">
+                    Comandos prontos para testar
+                  </span>
+                  <p className="mt-1.5 text-xs text-white/75 leading-relaxed">
+                    Clique em um comando abaixo e veja o Assistente consultar ou lançar direto no
+                    Caixa do preview:
+                  </p>
+
+                  <div className="mt-4 flex flex-col gap-2">
+                    {[
+                      { label: 'Resumo do mês', prompt: 'Resumo do mês' },
+                      { label: 'Quais contas vencem em breve?', prompt: 'Quais contas vencem em breve?' },
+                      { label: 'Lançar R$ 45,90 no iFood hoje', prompt: 'Gastei 45,90 no iFood hoje' },
+                      { label: 'Simular celular de R$ 2.400 em 12x', prompt: 'Posso comprar um celular de 2400 em 12x?' },
+                      { label: 'Dicas para economizar', prompt: 'Me dê dicas para economizar' },
+                    ].map((item) => (
+                      <button
+                        key={item.label}
+                        type="button"
+                        onClick={() => handleBotPrompt(item.prompt)}
+                        className="w-full text-left px-3.5 py-2.5 rounded-xl bg-white/10 hover:bg-white/18 border border-white/15 text-xs font-medium text-white transition-colors cursor-pointer flex items-center justify-between gap-2"
+                      >
+                        <span className="truncate">{item.label}</span>
+                        <ArrowUpRight className="w-3.5 h-3.5 text-emerald-300 shrink-0" />
+                      </button>
+                    ))}
+                  </div>
+                </div>
+
+                <div className="pt-3 border-t border-white/12 text-[11px] text-white/70">
+                  Histórico guardado apenas na sessão local e apagado automaticamente ao sair da conta.
+                </div>
               </div>
             </div>
           )}

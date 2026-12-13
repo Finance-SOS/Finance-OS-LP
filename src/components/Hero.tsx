@@ -1,6 +1,7 @@
 import React from 'react';
 import {
   ArrowUpRight,
+  Bot,
   ShieldCheck,
   Smartphone,
   Sparkles,
@@ -30,7 +31,7 @@ export const Hero: React.FC = () => {
             </span>
             <span className="font-semibold tracking-tight">Finance OS v3.0</span>
             <span className="text-white/45">•</span>
-            <span className="text-white/85">Ocean Teal Bento &amp; Sync em Tempo Real</span>
+            <span className="text-white/85">Ocean Teal Bento, Assistente Local &amp; App Android</span>
           </div>
 
           {/* Editorial Display Headline */}
@@ -44,8 +45,9 @@ export const Hero: React.FC = () => {
 
           <p className="mt-6 text-base sm:text-lg text-white/82 max-w-2xl mx-auto leading-relaxed">
             Organize faturas, receitas, parcelamentos, compras futuras e metas em um painel
-            Bento Grid com vidro fosco, <strong className="text-white font-medium">Caixa ao vivo</strong>,
-            liquidação automática no vencimento, sincronização Desktop ↔ Mobile e{' '}
+            Bento Grid com vidro fosco, <strong className="text-white font-medium">Caixa ao vivo</strong>,{' '}
+            <strong className="text-white font-medium">Assistente Financeiro 100% local</strong>,
+            sincronização Desktop ↔ Mobile (PWA &amp; Android) e{' '}
             <strong className="text-white font-medium">40 controles de Segurança &amp; LGPD</strong>.
           </p>
 
@@ -80,18 +82,22 @@ export const Hero: React.FC = () => {
             >
               {APP_DISPLAY_DOMAIN}
             </a>{' '}
-            — no navegador ou instalado como app (PWA).
+            — no navegador, instalado como PWA ou no app Android nativo.
           </p>
 
           {/* Trust Micro-pills */}
           <div className="mt-8 flex flex-wrap items-center justify-center gap-x-6 gap-y-2.5 text-xs text-white/82">
             <span className="inline-flex items-center gap-1.5">
-              <RefreshCw className="w-3.5 h-3.5 text-emerald-300" />
-              Sync Desktop ↔ Mobile
+              <Bot className="w-3.5 h-3.5 text-emerald-300" />
+              Assistente 100% Local
             </span>
             <span className="inline-flex items-center gap-1.5">
               <Smartphone className="w-3.5 h-3.5 text-emerald-300" />
-              PWA com Modo Offline
+              Web, PWA &amp; App Android
+            </span>
+            <span className="inline-flex items-center gap-1.5">
+              <RefreshCw className="w-3.5 h-3.5 text-emerald-300" />
+              Sync Desktop ↔ Mobile
             </span>
             <span className="inline-flex items-center gap-1.5">
               <ShieldCheck className="w-3.5 h-3.5 text-emerald-300" />

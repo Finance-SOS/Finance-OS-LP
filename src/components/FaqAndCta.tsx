@@ -5,15 +5,19 @@ import { APP_URL, APP_DISPLAY_DOMAIN } from '../lib/themes';
 const FAQS = [
   {
     q: 'Preciso baixar ou instalar algum programa para usar o Finance OS?',
-    a: 'Não! Basta acessar osfinance.com.br pelo navegador do seu computador ou celular. Se preferir a experiência de aplicativo nativo, você pode instalar o Finance OS diretamente na tela inicial do iPhone, Android ou desktop (PWA).',
+    a: 'Não é obrigatório! Basta acessar osfinance.com.br pelo navegador do computador ou celular. Se preferir experiência de aplicativo, você pode instalar como PWA (iOS, Android e desktop) ou usar o app Android nativo (Capacitor 9) com bundle embarcado offline-first, Edge-to-Edge, feedback háptico e integração ao Gerenciador de Senhas do Google.',
+  },
+  {
+    q: 'O Assistente Financeiro envia meus dados para alguma IA externa?',
+    a: 'Não! O Assistente Financeiro roda 100% localmente no seu navegador ou app (zero custo, sem API key e sem tráfego para terceiros). Ele entende português natural para consultar saldo, gastos, vencimentos, orçamentos e parcelamentos, lançar faturas/receitas com revisão, simular compras e dar dicas — e o histórico da conversa é limpo automaticamente ao sair da conta.',
   },
   {
     q: 'Como funciona a sincronização entre computador e celular?',
-    a: 'Tudo sincroniza automaticamente em tempo real. Quando você lança uma fatura, receita ou marca uma meta no celular, o painel no computador atualiza silenciosamente em segundos — sem precisar recarregar a página.',
+    a: 'Tudo sincroniza automaticamente em tempo real. Quando você lança uma fatura, receita ou marca uma meta no celular, o painel no computador atualiza silenciosamente em segundos — com retentativa automática por domínio e ressincronização imediata ao retornar do segundo plano.',
   },
   {
     q: 'Consigo usar o Finance OS mesmo quando estiver sem internet?',
-    a: 'Sim. O Finance OS conta com Fila Offline PWA: mesmo sem conexão, você pode criar, editar ou quitar lançamentos normalmente. Assim que a internet voltar, todas as alterações são sincronizadas automaticamente.',
+    a: 'Sim. Tanto no PWA quanto no app Android nativo (com bundle embarcado offline-first), você pode criar, editar ou quitar lançamentos mesmo offline. A Fila Offline guarda tudo com segurança e sincroniza automaticamente assim que a conexão voltar.',
   },
   {
     q: 'Consigo importar extratos e faturas do meu banco?',
@@ -25,7 +29,7 @@ const FAQS = [
   },
   {
     q: 'Meus dados financeiros ficam seguros e privados?',
-    a: 'Sim. A plataforma implementa 40 controles de segurança e conformidade completa com a LGPD: criptografia AES-256-GCM para dados sensíveis, proteção contra força bruta, modo privacidade para ocultar valores na tela, exportação dos seus dados em JSON e exclusão definitiva da conta quando desejar.',
+    a: 'Sim. A plataforma implementa 40 controles de segurança e conformidade completa com a LGPD: criptografia AES-256-GCM para dados sensíveis, proteção atômica contra força bruta, login integrado ao Gerenciador de Senhas do Google (Credential Manager), Assistente 100% local, modo privacidade, exportação JSON e exclusão definitiva da conta quando desejar.',
   },
 ];
 
@@ -96,8 +100,9 @@ export const FaqAndCta: React.FC = () => {
               .
             </h2>
             <p className="mt-4 text-sm sm:text-base text-white/82 leading-relaxed">
-              Acesse direto do navegador ou instale como app no seu celular. Sincronização
-              automática entre dispositivos e 40 controles de segurança &amp; LGPD.
+              Acesse direto do navegador, instale como PWA ou use no app Android nativo. Assistente
+              Financeiro 100% local, sincronização automática entre dispositivos e 40 controles de
+              segurança &amp; LGPD.
             </p>
             <div className="mt-8 flex flex-col sm:flex-row items-center justify-center gap-3.5">
               <a

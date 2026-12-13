@@ -13,6 +13,10 @@ import {
   Laptop,
   Smartphone,
   ArrowLeftRight,
+  Bot,
+  ShieldCheck,
+  KeyRound,
+  Sparkles,
 } from 'lucide-react';
 
 export const BentoFeatures: React.FC = () => {
@@ -126,7 +130,7 @@ export const BentoFeatures: React.FC = () => {
                 <div className="flex items-center gap-2">
                   <div className="text-xs text-right">
                     <span className="block font-semibold">Mobile</span>
-                    <span className="text-[10.5px] text-white/60">iOS / Android</span>
+                    <span className="text-[10.5px] text-white/60">Android APK / PWA iOS</span>
                   </div>
                   <span className="w-8 h-8 rounded-xl bg-white/12 flex items-center justify-center">
                     <Smartphone className="w-4 h-4 text-white" />
@@ -137,8 +141,116 @@ export const BentoFeatures: React.FC = () => {
               <div className="pt-2.5 border-t border-white/10 flex items-center gap-2 text-[11px] text-white/75">
                 <WifiOff className="w-3.5 h-3.5 text-amber-300 shrink-0" />
                 <span>
-                  Sem internet? A <strong className="text-white">Fila Offline PWA</strong> guarda suas
-                  edições e sincroniza ao reconectar.
+                  Sem internet? A <strong className="text-white">Fila Offline</strong> guarda suas
+                  edições e ressincroniza automaticamente ao reconectar ou voltar do segundo plano.
+                </span>
+              </div>
+            </div>
+          </div>
+
+          {/* Card 2.5: Assistente Financeiro 100% Local (7 cols) */}
+          <div className="md:col-span-6 lg:col-span-7 velora-card p-6 sm:p-8 flex flex-col justify-between hover:border-accent-300 dark:hover:border-accent-500/40 transition-colors">
+            <div>
+              <div className="flex items-center justify-between gap-3 flex-wrap">
+                <span className="w-11 h-11 rounded-2xl bg-sky-50 dark:bg-sky-500/15 border border-sky-200/70 dark:border-sky-500/25 flex items-center justify-center text-sky-600 dark:text-sky-300">
+                  <Bot className="w-5 h-5" />
+                </span>
+                <span className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-emerald-50 dark:bg-emerald-500/15 text-emerald-700 dark:text-emerald-300 text-[11px] font-semibold">
+                  <ShieldCheck className="w-3.5 h-3.5" />
+                  100% Local · Sem API externa
+                </span>
+              </div>
+              <h3 className="mt-5 text-xl sm:text-2xl font-semibold text-slate-900 dark:text-white">
+                Assistente Financeiro por mensagem, direto no dispositivo
+              </h3>
+              <p className="mt-2.5 text-sm sm:text-base text-slate-600 dark:text-slate-300 leading-relaxed">
+                Converse em português natural pelo botão flutuante ou via{' '}
+                <code className="px-1.5 py-0.5 rounded bg-slate-100 dark:bg-white/10 text-xs font-mono">
+                  Ctrl+K
+                </code>
+                . Consulte gastos, vencimentos, orçamentos e parcelamentos,{' '}
+                <strong className="text-slate-900 dark:text-white font-medium">
+                  lance despesas e receitas por texto
+                </strong>{' '}
+                com cartão de revisão, simule compras parceladas e receba dicas personalizadas —
+                tudo offline no seu aparelho, com privacidade total.
+              </p>
+            </div>
+
+            {/* Mini visual conversation snippet */}
+            <div className="mt-6 grid grid-cols-1 sm:grid-cols-2 gap-3 pt-5 border-t border-slate-100 dark:border-white/8">
+              <div className="p-3.5 rounded-2xl bg-[var(--surface-subtle)] border border-[var(--border-hairline)]">
+                <span className="text-[10.5px] font-semibold uppercase tracking-wider text-slate-400">
+                  Você envia
+                </span>
+                <p className="mt-1 text-xs font-medium text-slate-800 dark:text-slate-100">
+                  &ldquo;Gastei 45,90 no iFood no pix hoje&rdquo;
+                </p>
+                <p className="mt-1 text-[11px] text-slate-500 dark:text-slate-400">
+                  Ou: &ldquo;Posso comprar celular de 2400 em 12x?&rdquo;
+                </p>
+              </div>
+              <div className="p-3.5 rounded-2xl bg-accent-50/80 dark:bg-accent-500/12 border border-accent-200/80 dark:border-accent-500/25">
+                <div className="flex items-center justify-between text-[10.5px] font-semibold text-accent-700 dark:text-accent-300">
+                  <span className="inline-flex items-center gap-1">
+                    <Sparkles className="w-3 h-3" /> Revisão pronta
+                  </span>
+                  <span className="font-mono-numbers">R$ 45,90</span>
+                </div>
+                <p className="mt-1 text-xs font-semibold text-slate-900 dark:text-white">
+                  iFood · Alimentação · Pix
+                </p>
+                <p className="mt-0.5 text-[11px] text-slate-600 dark:text-slate-300">
+                  Alterne Pendente/Pago e salve em 1 toque.
+                </p>
+              </div>
+            </div>
+          </div>
+
+          {/* Card 2.6: App Android Nativo & Credential Manager (5 cols) */}
+          <div className="md:col-span-6 lg:col-span-5 velora-card p-6 sm:p-8 flex flex-col justify-between hover:border-accent-300 dark:hover:border-accent-500/40 transition-colors">
+            <div>
+              <div className="flex items-center justify-between gap-2">
+                <span className="w-11 h-11 rounded-2xl bg-emerald-50 dark:bg-emerald-500/15 border border-emerald-200/70 dark:border-emerald-500/25 flex items-center justify-center text-emerald-600 dark:text-emerald-300">
+                  <Smartphone className="w-5 h-5" />
+                </span>
+                <span className="px-2.5 py-1 rounded-full bg-slate-100 dark:bg-white/8 text-slate-700 dark:text-slate-200 text-[11px] font-semibold">
+                  Capacitor 9 · Offline-First
+                </span>
+              </div>
+              <h3 className="mt-5 text-xl sm:text-2xl font-semibold text-slate-900 dark:text-white">
+                App Android nativo &amp; login integrado
+              </h3>
+              <p className="mt-2.5 text-sm text-slate-600 dark:text-slate-300 leading-relaxed">
+                Além da versão Web e PWA, o Finance OS conta com aplicativo Android embarcado para
+                abertura instantânea: visual Edge-to-Edge, SplashScreen sem flash, gesto Voltar
+                inteligente, feedback háptico e experiência limpa sem anúncios no app.
+              </p>
+            </div>
+
+            <div className="mt-6 p-4 rounded-2xl bg-[var(--surface-subtle)] border border-[var(--border-hairline)] space-y-2.5">
+              <div className="flex items-center gap-2.5">
+                <span className="w-8 h-8 rounded-xl bg-accent-50 dark:bg-accent-500/15 text-accent-700 dark:text-accent-300 flex items-center justify-center shrink-0">
+                  <KeyRound className="w-4 h-4" />
+                </span>
+                <div className="min-w-0">
+                  <span className="block text-xs font-semibold text-slate-900 dark:text-white">
+                    Gerenciador de Senhas do Google
+                  </span>
+                  <span className="block text-[11px] text-slate-500 dark:text-slate-400">
+                    Android Credential Manager + sincronização Web ↔ App
+                  </span>
+                </div>
+              </div>
+              <div className="flex flex-wrap gap-1.5 pt-1">
+                <span className="px-2 py-0.5 rounded-full bg-white dark:bg-white/8 border border-slate-200/80 dark:border-white/10 text-[10.5px] font-medium text-slate-600 dark:text-slate-300">
+                  Edge-to-Edge
+                </span>
+                <span className="px-2 py-0.5 rounded-full bg-white dark:bg-white/8 border border-slate-200/80 dark:border-white/10 text-[10.5px] font-medium text-slate-600 dark:text-slate-300">
+                  Feedback Háptico
+                </span>
+                <span className="px-2 py-0.5 rounded-full bg-white dark:bg-white/8 border border-slate-200/80 dark:border-white/10 text-[10.5px] font-medium text-slate-600 dark:text-slate-300">
+                  Zero anúncios no APK
                 </span>
               </div>
             </div>
