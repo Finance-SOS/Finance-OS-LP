@@ -1,0 +1,41 @@
+{
+  "version": 1.1,
+  "atDirectives": [
+    {
+      "name": "@custom-variant",
+      "description": "Registra uma variante customizada no Tailwind CSS v4."
+    },
+    {
+      "name": "@theme",
+      "description": "Define tokens de design e variáveis de tema no Tailwind CSS v4."
+    },
+    {
+      "name": "@utility",
+      "description": "Registra uma classe utilitária customizada no Tailwind CSS v4."
+    },
+    {
+      "name": "@apply",
+      "description": "Aplica classes utilitárias do Tailwind dentro de regras CSS."
+    },
+    {
+      "name": "@variant",
+      "description": "Aplica uma variante do Tailwind a estilos dentro de uma regra CSS."
+    },
+    {
+      "name": "@source",
+      "description": "Especifica arquivos de origem extras para detecção de classes no Tailwind CSS v4."
+    },
+    {
+      "name": "@plugin",
+      "description": "Carrega um plugin JavaScript no Tailwind CSS v4."
+    },
+    {
+      "name": "@config",
+      "description": "Carrega um arquivo de configuração legado no Tailwind CSS v4."
+    },
+    {
+      "name": "@reference",
+      "description": "Importa tokens e utilitários do Tailwind como referência sem emitir CSS duplicado."
+    }
+  ]
+}

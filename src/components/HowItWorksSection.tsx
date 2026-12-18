@@ -15,6 +15,14 @@ import {
   KeyRound,
 } from 'lucide-react';
 import { APP_URL, APP_DISPLAY_DOMAIN } from '../lib/themes';
+import {
+  LineReveal,
+  MaskSlide,
+  Reveal,
+  ScrollDepthPanel,
+  WordReveal,
+  useReveal,
+} from './MotionPrimitives';
 
 const STEPS = [
   {
@@ -41,54 +49,68 @@ const STEPS = [
 ];
 
 const EXTRAS = [
-  { icon: Bot, label: 'Assistente 100% Local' },
-  { icon: KeyRound, label: 'Google Password Manager' },
-  { icon: Search, label: 'Busca Global (Ctrl+K)' },
-  { icon: Calculator, label: 'Calculadora integrada' },
-  { icon: StickyNote, label: 'Bloco de notas financeiras' },
-  { icon: FolderKanban, label: 'Pastas & projetos com cores' },
-  { icon: CreditCard, label: 'Múltiplas contas e cartões' },
-  { icon: Printer, label: 'Relatórios em PDF & CSV' },
+  { icon: Bot, label: 'Assistente 100% Local', waveOrder: 0 },
+  { icon: KeyRound, label: 'Google Password Manager', waveOrder: 3 },
+  { icon: Search, label: 'Busca Global (Ctrl+K)', waveOrder: 1 },
+  { icon: Calculator, label: 'Calculadora integrada', waveOrder: 5 },
+  { icon: StickyNote, label: 'Bloco de notas financeiras', waveOrder: 2 },
+  { icon: FolderKanban, label: 'Pastas & projetos com cores', waveOrder: 6 },
+  { icon: CreditCard, label: 'Múltiplas contas e cartões', waveOrder: 4 },
+  { icon: Printer, label: 'Relatórios em PDF & CSV', waveOrder: 7 },
 ];
 
 export const HowItWorksSection: React.FC = () => {
+  const { ref: extrasRef, visible: extrasVisible } = useReveal({ threshold: 0.16 });
+
   return (
-    <section id="como-funciona" className="py-20 sm:py-28 bg-grid-pattern scroll-mt-20">
+    <section id="como-funciona" className="py-20 sm:py-28 bg-grid-pattern scroll-mt-20 overflow-x-clip">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 items-start">
-          {/* Left: 3 Steps */}
+          {/* Left: 3 Steps (Caspian Platform Lifecycle sequential top-to-bottom illumination + rule draw) */}
           <div className="lg:col-span-7 space-y-6">
-            <span className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-accent-50 dark:bg-accent-500/15 border border-accent-200/80 dark:border-accent-500/30 text-accent-700 dark:text-accent-300 text-xs font-semibold uppercase tracking-wider">
-              Simples do primeiro minuto
-            </span>
+            <MaskSlide direction="up" delay={0} duration={620} className="inline-block">
+              <span className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-accent-50 dark:bg-accent-500/15 border border-accent-200/80 dark:border-accent-500/30 text-accent-700 dark:text-accent-300 text-xs font-semibold uppercase tracking-wider">
+                Simples do primeiro minuto
+              </span>
+            </MaskSlide>
 
             <h2 className="text-3xl sm:text-4xl lg:text-5xl font-semibold text-slate-900 dark:text-white tracking-tight leading-[1.1]">
-              Comece a usar agora,{' '}
-              <span className="font-editorial italic font-normal text-accent-600 dark:text-accent-300">
-                em qualquer dispositivo
-              </span>
-              .
+              <WordReveal
+                ghostOpacity={0.16}
+                segments={[
+                  { text: 'Comece a usar agora, ' },
+                  {
+                    text: 'em qualquer dispositivo',
+                    className: 'font-editorial italic font-normal text-accent-600 dark:text-accent-300',
+                  },
+                  { text: '.' },
+                ]}
+              />
             </h2>
 
-            <p className="text-base text-slate-600 dark:text-slate-300 leading-relaxed max-w-2xl">
-              Use direto no navegador, instale como PWA ou rode o app Android nativo com abertura
-              instantânea offline-first e experiência fluida em qualquer tela.
-            </p>
+            <Reveal variant="ghost-fade" delay={140} duration={720}>
+              <p className="text-base text-slate-600 dark:text-slate-300 leading-relaxed max-w-2xl">
+                Use direto no navegador, instale como PWA ou rode o app Android nativo com abertura
+                instantânea offline-first e experiência fluida em qualquer tela.
+              </p>
+            </Reveal>
 
             <div className="space-y-3.5 pt-2">
-              {STEPS.map((step) => {
+              {STEPS.map((step, idx) => {
                 const Icon = step.icon;
                 return (
-                  <div
+                  <Reveal
                     key={step.number}
-                    className="velora-card p-5 flex items-start gap-4 hover:border-accent-300 dark:hover:border-accent-500/40 transition-colors"
+                    variant="fade-up"
+                    delay={100 + idx * 150}
+                    className="relative velora-card caspian-card-hover p-5 flex items-start gap-4 hover:border-accent-300 dark:hover:border-accent-500/40 overflow-hidden"
                   >
                     <div className="flex flex-col items-center shrink-0">
                       <span className="w-11 h-11 rounded-2xl bg-accent-50 dark:bg-accent-500/15 border border-accent-200/70 dark:border-accent-500/25 text-accent-700 dark:text-accent-300 flex items-center justify-center">
                         <Icon className="w-5 h-5" />
                       </span>
                     </div>
-                    <div className="min-w-0">
+                    <div className="min-w-0 flex-1">
                       <div className="flex items-center gap-2">
                         <span className="text-[11px] font-mono font-semibold text-accent-600 dark:text-accent-300">
                           PASSO {step.number}
@@ -100,8 +122,15 @@ export const HowItWorksSection: React.FC = () => {
                       <p className="text-sm text-slate-600 dark:text-slate-300 mt-1 leading-relaxed">
                         {step.description}
                       </p>
+                      <LineReveal
+                        orientation="x"
+                        origin="left"
+                        delay={240 + idx * 150}
+                        className="mt-3.5 h-px w-full"
+                        lineClassName="bg-gradient-to-r from-accent-500/45 via-accent-300/25 to-transparent"
+                      />
                     </div>
-                  </div>
+                  </Reveal>
                 );
               })}
             </div>
@@ -109,8 +138,8 @@ export const HowItWorksSection: React.FC = () => {
 
           {/* Right: Live Access Card + Productivity Toolkit */}
           <div className="lg:col-span-5 space-y-5 lg:mt-14">
-            {/* Access Portal Card */}
-            <div className="rounded-3xl overflow-hidden velora-hero-backdrop p-6 sm:p-7 text-white shadow-2xl border border-white/20">
+            {/* Access Portal Card — Caspian scroll-scrubbed blur-to-sharp panel */}
+            <ScrollDepthPanel className="rounded-3xl overflow-hidden velora-hero-backdrop caspian-card-hover p-6 sm:p-7 text-white shadow-2xl border border-white/20">
               <div className="flex items-center justify-between gap-2">
                 <span className="inline-flex items-center gap-2 px-3 py-1 rounded-full velora-glass text-xs font-medium">
                   <Globe className="w-3.5 h-3.5 text-emerald-300" />
@@ -130,44 +159,51 @@ export const HowItWorksSection: React.FC = () => {
                 com barra inferior otimizada para o polegar.
               </p>
 
+              {/* 3 Platform tiles — Caspian left-to-right ghost-to-crisp wave (SAP 3-column signature) */}
               <div className="mt-6 grid grid-cols-3 gap-2 text-center">
-                <div className="velora-glass rounded-2xl p-3">
+                <Reveal variant="ghost-fade" delay={140} duration={720} className="velora-glass rounded-2xl p-3">
                   <span className="block text-lg font-semibold font-mono-numbers">Desktop</span>
                   <span className="text-[10.5px] text-white/70">Web &amp; PWA</span>
-                </div>
-                <div className="velora-glass rounded-2xl p-3">
+                </Reveal>
+                <Reveal variant="ghost-fade" delay={300} duration={720} className="velora-glass rounded-2xl p-3">
                   <span className="block text-lg font-semibold font-mono-numbers">Mobile</span>
                   <span className="text-[10.5px] text-white/70">APK Android · PWA iOS</span>
-                </div>
-                <div className="velora-glass rounded-2xl p-3">
+                </Reveal>
+                <Reveal variant="ghost-fade" delay={460} duration={720} className="velora-glass rounded-2xl p-3">
                   <span className="block text-lg font-semibold font-mono-numbers">Offline</span>
                   <span className="text-[10.5px] text-white/70">Bundle &amp; Fila local</span>
-                </div>
+                </Reveal>
               </div>
 
-              <a
-                href={APP_URL}
-                target="_blank"
-                rel="noreferrer"
-                className="mt-6 w-full inline-flex items-center justify-center gap-2 px-5 py-3.5 rounded-full bg-white text-[#103640] hover:bg-emerald-50 font-semibold text-sm shadow-lg transition-all hover:-translate-y-0.5"
-              >
-                <span>Abrir {APP_DISPLAY_DOMAIN}</span>
-                <ArrowUpRight className="w-4 h-4" />
-              </a>
-            </div>
+              <MaskSlide direction="up" delay={360} duration={660} className="mt-6">
+                <a
+                  href={APP_URL}
+                  target="_blank"
+                  rel="noreferrer"
+                  className="w-full inline-flex items-center justify-center gap-2 px-5 py-3.5 rounded-full bg-white text-[#103640] hover:bg-emerald-50 font-semibold text-sm shadow-lg caspian-cta"
+                >
+                  <span>Abrir {APP_DISPLAY_DOMAIN}</span>
+                  <ArrowUpRight className="w-4 h-4" />
+                </a>
+              </MaskSlide>
+            </ScrollDepthPanel>
 
-            {/* Extra Productivity Tools */}
-            <div className="velora-card p-5 sm:p-6">
+            {/* Extra Productivity Tools — Caspian scattered diagonal opacity wave */}
+            <Reveal variant="fade-up" delay={180} className="velora-card p-5 sm:p-6">
               <span className="block text-xs font-semibold uppercase tracking-wider text-slate-500 dark:text-slate-400 mb-3.5">
                 Ferramentas extras já incluídas
               </span>
-              <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+              <div ref={extrasRef} className="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
                 {EXTRAS.map((item) => {
                   const Icon = item.icon;
                   return (
                     <div
                       key={item.label}
                       className="flex items-center gap-2.5 px-3 py-2.5 rounded-xl bg-[var(--surface-subtle)] border border-[var(--border-hairline)] text-xs font-medium text-slate-700 dark:text-slate-200"
+                      style={{
+                        opacity: extrasVisible ? 1 : 0,
+                        transition: `opacity 640ms cubic-bezier(0.22, 1, 0.36, 1) ${120 + item.waveOrder * 90}ms`,
+                      }}
                     >
                       <Icon className="w-4 h-4 text-accent-600 dark:text-accent-300 shrink-0" />
                       <span>{item.label}</span>
@@ -175,7 +211,7 @@ export const HowItWorksSection: React.FC = () => {
                   );
                 })}
               </div>
-            </div>
+            </Reveal>
           </div>
         </div>
       </div>

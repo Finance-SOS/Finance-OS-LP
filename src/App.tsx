@@ -6,6 +6,7 @@ import { ThemeShowcase } from './components/ThemeShowcase';
 import { SecuritySection } from './components/SecuritySection';
 import { HowItWorksSection } from './components/HowItWorksSection';
 import { FaqAndCta } from './components/FaqAndCta';
+import { useSmoothScroll } from './components/MotionPrimitives';
 import { ACCENT_PRESETS, type AccentThemeId } from './lib/themes';
 
 const VALID_ACCENTS = new Set<AccentThemeId>(ACCENT_PRESETS.map((p) => p.id));
@@ -26,6 +27,8 @@ export const App: React.FC = () => {
     const saved = localStorage.getItem('finance-os-lp-accent') as AccentThemeId | null;
     return saved && VALID_ACCENTS.has(saved) ? saved : 'teal';
   });
+
+  useSmoothScroll();
 
   useEffect(() => {
     const root = document.documentElement;
@@ -52,7 +55,7 @@ export const App: React.FC = () => {
   }, [accentTheme, isDark]);
 
   return (
-    <div className="min-h-screen flex flex-col">
+    <div className="min-h-screen flex flex-col caspian-page-wash">
       <Navbar
         isDark={isDark}
         onToggleDark={() => setIsDark((prev) => !prev)}

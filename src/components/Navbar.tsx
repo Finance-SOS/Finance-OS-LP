@@ -8,6 +8,7 @@ import {
   ArrowUpRight,
 } from 'lucide-react';
 import { ACCENT_PRESETS, APP_URL, type AccentThemeId } from '../lib/themes';
+import { useReveal } from './MotionPrimitives';
 
 interface NavbarProps {
   isDark: boolean;
@@ -33,6 +34,7 @@ export const Navbar: React.FC<NavbarProps> = ({
 }) => {
   const [scrolled, setScrolled] = useState(false);
   const [mobileOpen, setMobileOpen] = useState(false);
+  const { visible: entered } = useReveal({ immediate: true });
 
   useEffect(() => {
     const onScroll = () => setScrolled(window.scrollY > 24);
@@ -43,11 +45,17 @@ export const Navbar: React.FC<NavbarProps> = ({
 
   return (
     <header
-      className={`fixed top-0 inset-x-0 z-50 transition-all duration-300 ${
+      className={`fixed top-0 inset-x-0 z-50 transition-all duration-500 ease-[cubic-bezier(0.16,1,0.3,1)] ${
         scrolled
-          ? 'py-2.5 bg-white/82 dark:bg-[#0b1317]/84 backdrop-blur-xl border-b border-slate-200/70 dark:border-white/10 shadow-sm'
+          ? 'py-2.5 bg-white/84 dark:bg-[#0b1317]/86 backdrop-blur-xl border-b border-slate-200/70 dark:border-white/10 shadow-sm'
           : 'py-4 bg-transparent'
       }`}
+      style={{
+        opacity: entered ? 1 : 0.16,
+        transform: entered ? 'translate3d(0, 0, 0)' : 'translate3d(0, -8px, 0)',
+        transition:
+          'opacity 820ms cubic-bezier(0.22, 1, 0.36, 1), transform 820ms cubic-bezier(0.16, 1, 0.3, 1), padding 420ms cubic-bezier(0.16, 1, 0.3, 1), background-color 380ms cubic-bezier(0.22, 1, 0.36, 1), border-color 380ms cubic-bezier(0.22, 1, 0.36, 1)',
+      }}
     >
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex items-center justify-between gap-4">
         {/* Brand */}
@@ -158,7 +166,7 @@ export const Navbar: React.FC<NavbarProps> = ({
             href={APP_URL}
             target="_blank"
             rel="noreferrer"
-            className={`hidden sm:inline-flex items-center gap-1.5 px-4 py-2 rounded-full text-xs font-semibold transition-all shadow-sm ${
+            className={`hidden sm:inline-flex items-center gap-1.5 px-4 py-2 rounded-full text-xs font-semibold caspian-cta shadow-sm ${
               scrolled
                 ? 'bg-accent-600 hover:bg-accent-700 text-white'
                 : 'bg-white text-[#113840] hover:bg-white/92'
@@ -186,7 +194,7 @@ export const Navbar: React.FC<NavbarProps> = ({
 
       {/* Mobile Dropdown */}
       {mobileOpen && (
-        <div className="lg:hidden mt-2 mx-4 rounded-2xl bg-white/96 dark:bg-[#111e24]/96 backdrop-blur-xl border border-slate-200/80 dark:border-white/10 shadow-xl p-4 space-y-3">
+        <div className="lg:hidden mt-2 mx-4 rounded-2xl bg-white/96 dark:bg-[#111e24]/96 backdrop-blur-xl border border-slate-200/80 dark:border-white/10 shadow-xl p-4 space-y-3 caspian-popover">
           <nav className="grid grid-cols-2 gap-1.5">
             {NAV_LINKS.map((link) => (
               <a

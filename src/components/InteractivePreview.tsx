@@ -24,6 +24,7 @@ import {
   Send,
   ShieldCheck,
 } from 'lucide-react';
+import { CountUp, StreamText, useReveal } from './MotionPrimitives';
 
 type PreviewTab = 'dashboard' | 'faturas' | 'compras' | 'metas' | 'assistente';
 
@@ -136,20 +137,27 @@ const CATEGORY_DATA = [
   { key: 'lazer', label: 'Lazer', amount: 420, color: '#ec4899', pct: 26 },
 ];
 
-const SparkBars: React.FC<{ heights: number[]; accentClass?: string }> = ({
-  heights,
-  accentClass = 'bg-white/90',
-}) => (
+const SparkBars: React.FC<{
+  heights: number[];
+  accentClass?: string;
+  visible?: boolean;
+  baseDelay?: number;
+}> = ({ heights, accentClass = 'bg-white/90', visible = true, baseDelay = 120 }) => (
   <div className="flex items-end gap-[3px] h-8 shrink-0 select-none" aria-hidden="true">
     {heights.map((h, i) => {
       const isHighlight = i >= heights.length - 3;
       return (
         <span
           key={i}
-          className={`w-[3px] rounded-full transition-all duration-300 ${
+          className={`w-[3px] rounded-full origin-bottom ${
             isHighlight ? accentClass : 'bg-white/35'
           }`}
-          style={{ height: `${Math.max(18, Math.min(100, h))}%` }}
+          style={{
+            height: `${Math.max(18, Math.min(100, h))}%`,
+            transform: visible ? 'scaleY(1)' : 'scaleY(0.08)',
+            opacity: visible ? 1 : 0,
+            transition: `transform 740ms cubic-bezier(0.16, 1, 0.3, 1) ${baseDelay + i * 38}ms, opacity 540ms cubic-bezier(0.22, 1, 0.36, 1) ${baseDelay + i * 38}ms`,
+          }}
         />
       );
     })}
@@ -160,7 +168,8 @@ const SegmentedArcGauge: React.FC<{
   percentage: number;
   label: string;
   sublabel: string;
-}> = ({ percentage, label, sublabel }) => {
+  visible?: boolean;
+}> = ({ percentage, label, sublabel, visible = true }) => {
   const segments = 24;
   const filledSegments = Math.round((Math.min(100, Math.max(0, percentage)) / 100) * segments);
   const cx = 110;
@@ -178,7 +187,7 @@ const SegmentedArcGauge: React.FC<{
           const y1 = cy + rInner * Math.sin(midAngle);
           const x2 = cx + rOuter * Math.cos(midAngle);
           const y2 = cy + rOuter * Math.sin(midAngle);
-          const isFilled = i < filledSegments;
+          const isFilled = visible && i < filledSegments;
           return (
             <line
               key={i}
@@ -190,13 +199,17 @@ const SegmentedArcGauge: React.FC<{
               className={isFilled ? '' : 'text-slate-200 dark:text-white/10'}
               strokeWidth="6"
               strokeLinecap="round"
+              style={{
+                opacity: visible ? 1 : 0.2,
+                transition: `stroke 420ms cubic-bezier(0.16, 1, 0.3, 1) ${180 + i * 32}ms, opacity 520ms cubic-bezier(0.22, 1, 0.36, 1) ${180 + i * 24}ms`,
+              }}
             />
           );
         })}
       </svg>
       <div className="absolute bottom-1 text-center">
         <span className="block text-2xl font-semibold font-mono-numbers text-slate-900 dark:text-white">
-          {percentage}%
+          <CountUp value={percentage} delay={140} duration={820} format={(n) => `${Math.round(n)}%`} />
         </span>
         <span className="block text-[11px] font-medium text-slate-500 dark:text-slate-400">
           {label}
@@ -241,6 +254,11 @@ export const InteractivePreview: React.FC = () => {
 
   const alertsContainerRef = useRef<HTMLDivElement | null>(null);
   const botScrollRef = useRef<HTMLDivElement | null>(null);
+  const { ref: previewRef, visible: previewVisible } = useReveal({
+    threshold: 0.1,
+    rootMargin: '0px 0px -14% 0px',
+    rearmAbove: false,
+  });
 
   // Future Purchase Simulator state
   const [simPrice, setSimPrice] = useState<number>(3600);
@@ -479,7 +497,7 @@ export const InteractivePreview: React.FC = () => {
   const goalPct = Math.round((savedGoalTotal / targetGoalTotal) * 100);
 
   return (
-    <div className="relative">
+    <div ref={previewRef} className="relative">
       {/* Interactive hint badge */}
       <div className="flex items-center justify-center mb-3">
         <span className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-black/20 border border-white/15 text-[11px] font-medium text-white/85 backdrop-blur-md">
@@ -556,7 +574,16 @@ export const InteractivePreview: React.FC = () => {
                 <Landmark className="w-3.5 h-3.5 text-emerald-300" />
                 <span className="text-white/70 hidden sm:inline">Caixa</span>
                 <span className="font-mono-numbers font-semibold">
-                  {formatBRL(cashBalance, privacyMode)}
+                  {privacyMode ? (
+                    'R$ •••••'
+                  ) : (
+                    <CountUp
+                      value={cashBalance}
+                      delay={180}
+                      duration={850}
+                      format={(n) => formatBRL(n, false)}
+                    />
+                  )}
                 </span>
               </div>
 
@@ -590,7 +617,7 @@ export const InteractivePreview: React.FC = () => {
 
               {/* Alerts Popover */}
               {showAlerts && (
-                <div className="absolute right-0 top-11 z-30 w-72 sm:w-80 rounded-2xl bg-white dark:bg-[#132128] border border-slate-200 dark:border-white/12 shadow-2xl p-3.5 text-left">
+                <div className="absolute right-0 top-11 z-30 w-72 sm:w-80 rounded-2xl bg-white dark:bg-[#132128] border border-slate-200 dark:border-white/12 shadow-2xl p-3.5 text-left caspian-popover">
                   <div className="flex items-center justify-between pb-2 border-b border-slate-100 dark:border-white/8">
                     <span className="text-xs font-semibold text-slate-900 dark:text-white">
                       Central de Notificações
@@ -630,7 +657,14 @@ export const InteractivePreview: React.FC = () => {
           {activeTab === 'dashboard' && (
             <div className="mt-5 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3">
               {/* KPI 1 */}
-              <div className="velora-glass rounded-2xl p-4 text-white flex flex-col justify-between gap-2.5">
+              <div
+                className="velora-glass rounded-2xl p-4 text-white flex flex-col justify-between gap-2.5"
+                style={{
+                  opacity: previewVisible ? 1 : 0,
+                  transform: previewVisible ? 'translate3d(0, 0, 0) scale(1)' : 'translate3d(0, 22px, 0) scale(0.97)',
+                  transition: 'transform 760ms cubic-bezier(0.16, 1, 0.3, 1) 180ms, opacity 640ms cubic-bezier(0.22, 1, 0.36, 1) 180ms',
+                }}
+              >
                 <div className="flex items-center justify-between gap-2">
                   <span className="inline-flex items-center gap-2 text-xs text-white/85 font-medium">
                     <span className="w-7 h-7 rounded-lg bg-white/15 border border-white/20 flex items-center justify-center">
@@ -646,18 +680,25 @@ export const InteractivePreview: React.FC = () => {
                 <div className="flex items-end justify-between gap-2">
                   <div>
                     <p className="text-xl font-semibold font-mono-numbers">
-                      {formatBRL(totalIncome, privacyMode)}
+                      {privacyMode ? 'R$ •••••' : <CountUp value={totalIncome} delay={220} format={(n) => formatBRL(n, false)} />}
                     </p>
                     <p className="text-[10.5px] text-white/70 font-mono-numbers mt-0.5">
                       Mês: {formatBRL(baseIncome, privacyMode)} · Ant: +{formatBRL(carryover, privacyMode)}
                     </p>
                   </div>
-                  <SparkBars heights={[38, 46, 52, 48, 62, 58, 74, 70, 84, 92, 96]} accentClass="bg-emerald-300" />
+                  <SparkBars visible={previewVisible} baseDelay={200} heights={[38, 46, 52, 48, 62, 58, 74, 70, 84, 92, 96]} accentClass="bg-emerald-300" />
                 </div>
               </div>
 
               {/* KPI 2 */}
-              <div className="velora-glass rounded-2xl p-4 text-white flex flex-col justify-between gap-2.5">
+              <div
+                className="velora-glass rounded-2xl p-4 text-white flex flex-col justify-between gap-2.5"
+                style={{
+                  opacity: previewVisible ? 1 : 0,
+                  transform: previewVisible ? 'translate3d(0, 0, 0) scale(1)' : 'translate3d(0, 22px, 0) scale(0.97)',
+                  transition: 'transform 760ms cubic-bezier(0.16, 1, 0.3, 1) 360ms, opacity 640ms cubic-bezier(0.22, 1, 0.36, 1) 360ms',
+                }}
+              >
                 <div className="flex items-center justify-between gap-2">
                   <span className="inline-flex items-center gap-2 text-xs text-white/85 font-medium">
                     <span className="w-7 h-7 rounded-lg bg-white/15 border border-white/20 flex items-center justify-center">
@@ -673,18 +714,25 @@ export const InteractivePreview: React.FC = () => {
                 <div className="flex items-end justify-between gap-2">
                   <div>
                     <p className="text-xl font-semibold font-mono-numbers">
-                      {formatBRL(totalExpenses, privacyMode)}
+                      {privacyMode ? 'R$ •••••' : <CountUp value={totalExpenses} delay={280} format={(n) => formatBRL(n, false)} />}
                     </p>
                     <p className="text-[10.5px] text-white/70 mt-0.5">
                       {invoices.length} lançamentos no período
                     </p>
                   </div>
-                  <SparkBars heights={[82, 74, 68, 75, 62, 66, 58, 52, 56, 48, 44]} accentClass="bg-sky-200" />
+                  <SparkBars visible={previewVisible} baseDelay={270} heights={[82, 74, 68, 75, 62, 66, 58, 52, 56, 48, 44]} accentClass="bg-sky-200" />
                 </div>
               </div>
 
               {/* KPI 3 */}
-              <div className="velora-glass rounded-2xl p-4 text-white flex flex-col justify-between gap-2.5">
+              <div
+                className="velora-glass rounded-2xl p-4 text-white flex flex-col justify-between gap-2.5"
+                style={{
+                  opacity: previewVisible ? 1 : 0,
+                  transform: previewVisible ? 'translate3d(0, 0, 0) scale(1)' : 'translate3d(0, 22px, 0) scale(0.97)',
+                  transition: 'transform 760ms cubic-bezier(0.16, 1, 0.3, 1) 540ms, opacity 640ms cubic-bezier(0.22, 1, 0.36, 1) 540ms',
+                }}
+              >
                 <div className="flex items-center justify-between gap-2">
                   <span className="inline-flex items-center gap-2 text-xs text-white/85 font-medium">
                     <span className="w-7 h-7 rounded-lg bg-white/15 border border-white/20 flex items-center justify-center">
@@ -698,17 +746,26 @@ export const InteractivePreview: React.FC = () => {
                 </div>
                 <div className="flex items-end justify-between gap-2">
                   <div>
-                    <p className="text-xl font-semibold font-mono-numbers">{paidPct}%</p>
+                    <p className="text-xl font-semibold font-mono-numbers">
+                      <CountUp value={paidPct} delay={340} format={(n) => `${Math.round(n)}%`} />
+                    </p>
                     <p className="text-[10.5px] text-white/70 font-mono-numbers mt-0.5">
                       {formatBRL(paidTotal, privacyMode)} pagos
                     </p>
                   </div>
-                  <SparkBars heights={[25, 36, 42, 48, 55, 64, 70, 74, 80, 88, 92]} accentClass="bg-teal-200" />
+                  <SparkBars visible={previewVisible} baseDelay={340} heights={[25, 36, 42, 48, 55, 64, 70, 74, 80, 88, 92]} accentClass="bg-teal-200" />
                 </div>
               </div>
 
               {/* KPI 4 */}
-              <div className="velora-glass rounded-2xl p-4 text-white flex flex-col justify-between gap-2.5">
+              <div
+                className="velora-glass rounded-2xl p-4 text-white flex flex-col justify-between gap-2.5"
+                style={{
+                  opacity: previewVisible ? 1 : 0,
+                  transform: previewVisible ? 'translate3d(0, 0, 0) scale(1)' : 'translate3d(0, 22px, 0) scale(0.97)',
+                  transition: 'transform 760ms cubic-bezier(0.16, 1, 0.3, 1) 720ms, opacity 640ms cubic-bezier(0.22, 1, 0.36, 1) 720ms',
+                }}
+              >
                 <div className="flex items-center justify-between gap-2">
                   <span className="inline-flex items-center gap-2 text-xs text-white/85 font-medium">
                     <span className="w-7 h-7 rounded-lg bg-white/15 border border-white/20 flex items-center justify-center">
@@ -723,13 +780,13 @@ export const InteractivePreview: React.FC = () => {
                 <div className="flex items-end justify-between gap-2">
                   <div>
                     <p className="text-xl font-semibold font-mono-numbers">
-                      {formatBRL(pendingTotal, privacyMode)}
+                      {privacyMode ? 'R$ •••••' : <CountUp value={pendingTotal} delay={400} format={(n) => formatBRL(n, false)} />}
                     </p>
                     <p className="text-[10.5px] text-white/70 mt-0.5">
                       0 atrasadas · tudo sob controle
                     </p>
                   </div>
-                  <SparkBars heights={[60, 52, 48, 44, 50, 38, 34, 30, 28, 25, 22]} accentClass="bg-amber-300" />
+                  <SparkBars visible={previewVisible} baseDelay={410} heights={[60, 52, 48, 44, 50, 38, 34, 30, 28, 25, 22]} accentClass="bg-amber-300" />
                 </div>
               </div>
             </div>
@@ -738,13 +795,14 @@ export const InteractivePreview: React.FC = () => {
 
         {/* Main Bento Canvas */}
         <div className="p-4 sm:p-6">
+          <div key={activeTab} className="caspian-tab-panel">
           {/* TAB 1: DASHBOARD BENTO */}
           {activeTab === 'dashboard' && (
             <div className="space-y-4">
               {/* Upper 3-col Velora Bento */}
               <div className="grid grid-cols-1 lg:grid-cols-12 gap-4">
                 {/* 1. Despesas por Categoria */}
-                <div className="lg:col-span-5 velora-card p-5 flex flex-col justify-between">
+                <div className="lg:col-span-5 velora-card caspian-card-hover p-5 flex flex-col justify-between">
                   <div className="flex items-start justify-between gap-2">
                     <div>
                       <h3 className="text-sm font-semibold text-slate-900 dark:text-white">
@@ -761,7 +819,7 @@ export const InteractivePreview: React.FC = () => {
 
                   {/* Interactive Stem/Dot Chart */}
                   <div className="mt-6 h-36 flex items-end justify-between gap-2 px-2">
-                    {CATEGORY_DATA.map((cat) => {
+                    {CATEGORY_DATA.map((cat, idx) => {
                       const isSelected = cat.key === selectedCategory;
                       return (
                         <button
@@ -772,18 +830,28 @@ export const InteractivePreview: React.FC = () => {
                         >
                           <div className="relative w-full flex flex-col items-center justify-end h-full">
                             <span
-                              className={`w-3.5 h-3.5 rounded-full border-2 border-white dark:border-[#121e24] shadow-sm transition-transform ${
+                              className={`w-3.5 h-3.5 rounded-full border-2 border-white dark:border-[#121e24] shadow-sm ${
                                 isSelected ? 'scale-125' : 'group-hover:scale-115 opacity-80'
                               }`}
-                              style={{ backgroundColor: cat.color }}
+                              style={{
+                                backgroundColor: cat.color,
+                                opacity: previewVisible ? (isSelected ? 1 : 0.85) : 0,
+                                transform: previewVisible
+                                  ? isSelected
+                                    ? 'scale(1.25)'
+                                    : 'scale(1)'
+                                  : 'scale(0.35)',
+                                transition: `transform 460ms cubic-bezier(0.16, 1, 0.3, 1) ${520 + idx * 90}ms, opacity 420ms cubic-bezier(0.22, 1, 0.36, 1) ${520 + idx * 90}ms`,
+                              }}
                             />
                             <span
-                              className={`w-1.5 rounded-full transition-all duration-300 mt-1 ${
+                              className={`w-1.5 rounded-full mt-1 origin-bottom ${
                                 isSelected ? 'opacity-100' : 'opacity-45 group-hover:opacity-75'
                               }`}
                               style={{
-                                height: `${cat.pct}%`,
+                                height: previewVisible ? `${cat.pct}%` : '4%',
                                 backgroundColor: cat.color,
+                                transition: `height 960ms cubic-bezier(0.16, 1, 0.3, 1) ${260 + idx * 90}ms, opacity 280ms ease`,
                               }}
                             />
                           </div>
@@ -825,7 +893,7 @@ export const InteractivePreview: React.FC = () => {
                 </div>
 
                 {/* 2. Execução & Orçamento (Segmented Radial Gauge) */}
-                <div className="lg:col-span-4 velora-card p-5 flex flex-col justify-between">
+                <div className="lg:col-span-4 velora-card caspian-card-hover p-5 flex flex-col justify-between">
                   <div className="flex items-center justify-between gap-2">
                     <div>
                       <h3 className="text-sm font-semibold text-slate-900 dark:text-white">
@@ -863,6 +931,7 @@ export const InteractivePreview: React.FC = () => {
 
                   <div className="my-2">
                     <SegmentedArcGauge
+                      visible={previewVisible}
                       percentage={gaugeMode === 'quitacao' ? paidPct : 64}
                       label={gaugeMode === 'quitacao' ? 'faturas quitadas' : 'do teto mensal'}
                       sublabel={
@@ -924,8 +993,13 @@ export const InteractivePreview: React.FC = () => {
                         </div>
                         <div className="h-1.5 rounded-full bg-white/12 overflow-hidden">
                           <div
-                            className="h-full rounded-full bg-gradient-to-r from-teal-300 to-emerald-400 transition-all duration-500"
-                            style={{ width: `${Math.min(100, Math.round((totalExpenses / totalIncome) * 100))}%` }}
+                            className="h-full rounded-full bg-gradient-to-r from-teal-300 to-emerald-400"
+                            style={{
+                              width: previewVisible
+                                ? `${Math.min(100, Math.round((totalExpenses / totalIncome) * 100))}%`
+                                : '0%',
+                              transition: 'width 1150ms cubic-bezier(0.16, 1, 0.3, 1) 360ms',
+                            }}
                           />
                         </div>
                       </div>
@@ -937,8 +1011,11 @@ export const InteractivePreview: React.FC = () => {
                         </div>
                         <div className="h-1.5 rounded-full bg-white/12 overflow-hidden">
                           <div
-                            className="h-full rounded-full bg-gradient-to-r from-violet-300 to-sky-300 transition-all duration-500"
-                            style={{ width: `${paidPct}%` }}
+                            className="h-full rounded-full bg-gradient-to-r from-violet-300 to-sky-300"
+                            style={{
+                              width: previewVisible ? `${paidPct}%` : '0%',
+                              transition: 'width 1150ms cubic-bezier(0.16, 1, 0.3, 1) 520ms',
+                            }}
                           />
                         </div>
                       </div>
@@ -973,15 +1050,21 @@ export const InteractivePreview: React.FC = () => {
                     </span>
                   </div>
 
-                  {/* Multi-segmented horizontal bar */}
-                  <div className="mt-4 h-3 rounded-full bg-slate-100 dark:bg-white/8 overflow-hidden flex gap-0.5 p-0.5">
+                  {/* Multi-segmented horizontal bar — Caspian clip-wipe left-to-right */}
+                  <div
+                    className="mt-4 h-3 rounded-full bg-slate-100 dark:bg-white/8 overflow-hidden flex gap-0.5 p-0.5"
+                    style={{
+                      clipPath: previewVisible ? 'inset(0 0% 0 0 round 9999px)' : 'inset(0 100% 0 0 round 9999px)',
+                      transition: 'clip-path 1150ms cubic-bezier(0.16, 1, 0.3, 1) 340ms',
+                    }}
+                  >
                     <div
-                      className="h-full rounded-l-full bg-accent-600 transition-all duration-500"
+                      className="h-full rounded-l-full bg-accent-600 transition-all duration-500 ease-[cubic-bezier(0.16,1,0.3,1)]"
                       style={{ width: `${Math.round((paidTotal / totalIncome) * 100)}%` }}
                       title="Pago"
                     />
                     <div
-                      className="h-full bg-amber-400 transition-all duration-500"
+                      className="h-full bg-amber-400 transition-all duration-500 ease-[cubic-bezier(0.16,1,0.3,1)]"
                       style={{ width: `${Math.round((pendingTotal / totalIncome) * 100)}%` }}
                       title="Pendente"
                     />
@@ -1032,14 +1115,18 @@ export const InteractivePreview: React.FC = () => {
                     ].map((item, idx) => (
                       <div key={item.m} className="flex flex-col items-center gap-1 h-full justify-end">
                         <div
-                          className={`w-full rounded-t-md transition-all ${
+                          className={`w-full rounded-t-md origin-bottom ${
                             idx === 0
                               ? 'bg-accent-600'
                               : idx >= 4
                               ? 'bg-emerald-400/80'
                               : 'bg-accent-400/60 dark:bg-accent-500/50'
                           }`}
-                          style={{ height: `${item.h}%` }}
+                          style={{
+                            height: `${item.h}%`,
+                            transform: previewVisible ? 'scaleY(1)' : 'scaleY(0)',
+                            transition: `transform 840ms cubic-bezier(0.16, 1, 0.3, 1) ${300 + idx * 95}ms`,
+                          }}
                         />
                         <span className="text-[10px] text-slate-400">{item.m}</span>
                       </div>
@@ -1328,12 +1415,13 @@ export const InteractivePreview: React.FC = () => {
                   </div>
                 </div>
 
-                {/* Chat Messages */}
+                {/* Chat Messages — Caspian frosted bubble stagger + streaming text */}
                 <div ref={botScrollRef} className="space-y-3 max-h-72 overflow-y-auto pr-1">
-                  {botMessages.map((msg) => (
+                  {botMessages.map((msg, msgIdx) => (
                     <div
                       key={msg.id}
-                      className={`flex ${msg.role === 'user' ? 'justify-end' : 'justify-start'}`}
+                      className={`flex caspian-chat-bubble ${msg.role === 'user' ? 'justify-end' : 'justify-start'}`}
+                      style={{ animationDelay: `${Math.min(msgIdx * 80, 240)}ms` }}
                     >
                       <div
                         className={`max-w-[90%] rounded-2xl px-3.5 py-2.5 text-xs leading-relaxed ${
@@ -1342,7 +1430,13 @@ export const InteractivePreview: React.FC = () => {
                             : 'bg-[var(--surface-subtle)] border border-[var(--border-hairline)] text-slate-700 dark:text-slate-200 rounded-bl-md'
                         }`}
                       >
-                        <p>{msg.text}</p>
+                        <p>
+                          {msg.role === 'bot' ? (
+                            <StreamText text={msg.text} wordDelayMs={24} initialDelayMs={80} />
+                          ) : (
+                            msg.text
+                          )}
+                        </p>
 
                         {msg.bullets && msg.bullets.length > 0 && (
                           <ul className="mt-2 space-y-1 text-[11.5px] text-slate-600 dark:text-slate-300">
@@ -1503,6 +1597,7 @@ export const InteractivePreview: React.FC = () => {
               </div>
             </div>
           )}
+          </div>
         </div>
       </div>
     </div>

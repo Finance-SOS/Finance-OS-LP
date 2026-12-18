@@ -1,6 +1,14 @@
 import React, { useState } from 'react';
 import { ChevronDown, ArrowUpRight, Wallet } from 'lucide-react';
 import { APP_URL, APP_DISPLAY_DOMAIN } from '../lib/themes';
+import {
+  MaskSlide,
+  Reveal,
+  ScrollDepthPanel,
+  ScrollRotate,
+  WordReveal,
+  useReveal,
+} from './MotionPrimitives';
 
 const FAQS = [
   {
@@ -33,8 +41,26 @@ const FAQS = [
   },
 ];
 
+const FOOTER_NAV_LINKS = [
+  { href: '#preview', label: 'Preview' },
+  { href: '#funcionalidades', label: 'Recursos' },
+  { href: '#seguranca', label: 'Segurança & LGPD' },
+  { href: '#como-funciona', label: 'Como Funciona' },
+];
+
+const FOOTER_LEGAL_LINKS = [
+  { href: `${APP_URL}sobre`, label: 'Sobre' },
+  { href: `${APP_URL}privacidade`, label: 'Privacidade' },
+  { href: `${APP_URL}cookies`, label: 'Cookies' },
+  { href: `${APP_URL}termos`, label: 'Termos de Uso' },
+];
+
 export const FaqAndCta: React.FC = () => {
   const [openIdx, setOpenIdx] = useState<number | null>(0);
+  const { ref: footerRef, visible: footerVisible } = useReveal({
+    threshold: 0.12,
+    rootMargin: '0px 0px -8% 0px',
+  });
 
   return (
     <>
@@ -42,11 +68,16 @@ export const FaqAndCta: React.FC = () => {
       <section id="faq" className="py-20 sm:py-26 scroll-mt-20">
         <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="text-center max-w-2xl mx-auto">
-            <span className="inline-flex items-center px-3 py-1 rounded-full bg-accent-50 dark:bg-accent-500/15 border border-accent-200/80 dark:border-accent-500/30 text-accent-700 dark:text-accent-300 text-xs font-semibold uppercase tracking-wider">
-              Dúvidas Frequentes
-            </span>
+            <MaskSlide direction="up" delay={0} duration={620} className="inline-block">
+              <span className="inline-flex items-center px-3 py-1 rounded-full bg-accent-50 dark:bg-accent-500/15 border border-accent-200/80 dark:border-accent-500/30 text-accent-700 dark:text-accent-300 text-xs font-semibold uppercase tracking-wider">
+                Dúvidas Frequentes
+              </span>
+            </MaskSlide>
             <h2 className="mt-4 text-3xl sm:text-4xl font-semibold text-slate-900 dark:text-white tracking-tight">
-              Tudo o que você precisa saber antes de começar
+              <WordReveal
+                ghostOpacity={0.16}
+                segments={[{ text: 'Tudo o que você precisa saber antes de começar' }]}
+              />
             </h2>
           </div>
 
@@ -54,9 +85,11 @@ export const FaqAndCta: React.FC = () => {
             {FAQS.map((item, idx) => {
               const isOpen = openIdx === idx;
               return (
-                <div
+                <Reveal
                   key={item.q}
-                  className="velora-card overflow-hidden transition-colors"
+                  variant="fade-up"
+                  delay={60 + idx * 95}
+                  className="velora-card caspian-card-hover overflow-hidden"
                 >
                   <button
                     type="button"
@@ -68,68 +101,116 @@ export const FaqAndCta: React.FC = () => {
                       {item.q}
                     </span>
                     <ChevronDown
-                      className={`w-4.5 h-4.5 text-slate-400 shrink-0 transition-transform duration-200 ${
+                      className={`w-4.5 h-4.5 text-slate-400 shrink-0 transition-transform duration-350 ease-[cubic-bezier(0.16,1,0.3,1)] ${
                         isOpen ? 'rotate-180 text-accent-600 dark:text-accent-300' : ''
                       }`}
                     />
                   </button>
-                  {isOpen && (
-                    <div className="px-5 sm:px-6 pb-5 text-sm text-slate-600 dark:text-slate-300 leading-relaxed border-t border-slate-100 dark:border-white/8 pt-3.5">
-                      {item.a}
+                  <div className="caspian-accordion" data-open={isOpen ? 'true' : 'false'}>
+                    <div className="caspian-accordion-inner">
+                      <div className="px-5 sm:px-6 pb-5 text-sm text-slate-600 dark:text-slate-300 leading-relaxed border-t border-slate-100 dark:border-white/8 pt-3.5">
+                        {item.a}
+                      </div>
                     </div>
-                  )}
-                </div>
+                  </div>
+                </Reveal>
               );
             })}
           </div>
         </div>
       </section>
 
-      {/* Final Atmospheric CTA */}
+      {/* Final Atmospheric CTA — Caspian architectural grid + scroll-rotated translucent asterisk */}
       <section className="pb-20 sm:pb-26 px-4 sm:px-6 lg:px-8">
-        <div className="max-w-6xl mx-auto rounded-[32px] velora-hero-backdrop p-8 sm:p-14 text-center text-white relative overflow-hidden shadow-2xl border border-white/20">
+        <ScrollDepthPanel className="max-w-6xl mx-auto rounded-[32px] velora-hero-backdrop p-8 sm:p-14 text-center text-white relative overflow-hidden shadow-2xl border border-white/20">
+          {/* Subtle architectural vertical columns */}
+          <div
+            aria-hidden="true"
+            className="pointer-events-none absolute inset-0 caspian-vertical-grid opacity-70"
+          />
+
+          {/* Oversized translucent botanical asterisk: scroll-linked rotation + gentle ambient spin */}
+          <ScrollRotate
+            degrees={115}
+            className="pointer-events-none absolute -top-20 -left-16 w-64 h-64 sm:w-80 sm:h-80"
+          >
+            <svg
+              aria-hidden="true"
+              viewBox="0 0 200 200"
+              className="w-full h-full text-white/[0.11] caspian-spin-slow"
+              fill="currentColor"
+            >
+              <g transform="translate(100 100)">
+                <rect x="-10" y="-84" width="20" height="168" rx="10" />
+                <rect x="-10" y="-84" width="20" height="168" rx="10" transform="rotate(45)" />
+                <rect x="-10" y="-84" width="20" height="168" rx="10" transform="rotate(90)" />
+                <rect x="-10" y="-84" width="20" height="168" rx="10" transform="rotate(135)" />
+              </g>
+            </svg>
+          </ScrollRotate>
+
           <div className="relative z-10 max-w-2xl mx-auto">
-            <span className="inline-flex items-center gap-2 px-3 py-1 rounded-full velora-glass text-xs font-semibold">
-              Disponível agora em {APP_DISPLAY_DOMAIN}
-            </span>
-            <h2 className="mt-5 text-3xl sm:text-5xl font-semibold tracking-tight leading-[1.08]">
-              Assuma o controle do seu dinheiro com{' '}
-              <span className="font-editorial italic font-normal text-emerald-200">
-                tranquilidade
+            <MaskSlide direction="up" delay={40} duration={620} className="inline-block">
+              <span className="inline-flex items-center gap-2 px-3 py-1 rounded-full velora-glass text-xs font-semibold">
+                Disponível agora em {APP_DISPLAY_DOMAIN}
               </span>
-              .
+            </MaskSlide>
+            <h2 className="mt-5 text-3xl sm:text-5xl font-semibold tracking-tight leading-[1.08]">
+              <WordReveal
+                ghostOpacity={0.18}
+                segments={[
+                  { text: 'Assuma o controle do seu dinheiro com ' },
+                  {
+                    text: 'tranquilidade',
+                    className: 'font-editorial italic font-normal text-emerald-200',
+                  },
+                  { text: '.' },
+                ]}
+              />
             </h2>
-            <p className="mt-4 text-sm sm:text-base text-white/82 leading-relaxed">
-              Acesse direto do navegador, instale como PWA ou use no app Android nativo. Assistente
-              Financeiro 100% local, sincronização automática entre dispositivos e 40 controles de
-              segurança &amp; LGPD.
-            </p>
+            <Reveal variant="ghost-fade" delay={180} duration={720}>
+              <p className="mt-4 text-sm sm:text-base text-white/82 leading-relaxed">
+                Acesse direto do navegador, instale como PWA ou use no app Android nativo. Assistente
+                Financeiro 100% local, sincronização automática entre dispositivos e 40 controles de
+                segurança &amp; LGPD.
+              </p>
+            </Reveal>
             <div className="mt-8 flex flex-col sm:flex-row items-center justify-center gap-3.5">
-              <a
-                href={APP_URL}
-                target="_blank"
-                rel="noreferrer"
-                className="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-7 py-3.5 rounded-full bg-white text-[#103640] hover:bg-emerald-50 font-semibold text-sm shadow-lg transition-all hover:-translate-y-0.5"
-              >
-                <span>Acessar {APP_DISPLAY_DOMAIN}</span>
-                <ArrowUpRight className="w-4 h-4" />
-              </a>
-              <a
-                href="#preview"
-                className="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-6 py-3.5 rounded-full velora-glass text-white hover:bg-white/22 font-semibold text-sm transition-colors"
-              >
-                Voltar ao Preview Interativo
-              </a>
+              <MaskSlide direction="up" delay={240} duration={660} className="w-full sm:w-auto">
+                <a
+                  href={APP_URL}
+                  target="_blank"
+                  rel="noreferrer"
+                  className="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-7 py-3.5 rounded-full bg-white text-[#103640] hover:bg-emerald-50 font-semibold text-sm shadow-lg caspian-cta"
+                >
+                  <span>Acessar {APP_DISPLAY_DOMAIN}</span>
+                  <ArrowUpRight className="w-4 h-4" />
+                </a>
+              </MaskSlide>
+              <MaskSlide direction="up" delay={360} duration={660} className="w-full sm:w-auto">
+                <a
+                  href="#preview"
+                  className="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-6 py-3.5 rounded-full velora-glass text-white hover:bg-white/22 font-semibold text-sm caspian-cta"
+                >
+                  Voltar ao Preview Interativo
+                </a>
+              </MaskSlide>
             </div>
           </div>
-        </div>
+        </ScrollDepthPanel>
       </section>
 
-      {/* Footer */}
-      <footer className="border-t border-[var(--border-hairline)] bg-[var(--surface-card)]">
+      {/* Footer — Caspian ghost-to-crisp cascading link reveal */}
+      <footer ref={footerRef} className="border-t border-[var(--border-hairline)] bg-[var(--surface-card)]">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10 space-y-6">
           <div className="flex flex-col md:flex-row items-center justify-between gap-6">
-            <div className="flex items-center gap-3">
+            <div
+              className="flex items-center gap-3"
+              style={{
+                opacity: footerVisible ? 1 : 0.14,
+                transition: 'opacity 680ms cubic-bezier(0.22, 1, 0.36, 1) 40ms',
+              }}
+            >
               <span className="w-9 h-9 rounded-full bg-accent-700 text-white flex items-center justify-center shadow-sm">
                 <Wallet className="w-4.5 h-4.5" />
               </span>
@@ -144,23 +225,28 @@ export const FaqAndCta: React.FC = () => {
             </div>
 
             <div className="flex flex-wrap items-center justify-center gap-5 text-xs font-medium text-slate-600 dark:text-slate-300">
-              <a href="#preview" className="hover:text-accent-600 dark:hover:text-accent-300">
-                Preview
-              </a>
-              <a href="#funcionalidades" className="hover:text-accent-600 dark:hover:text-accent-300">
-                Recursos
-              </a>
-              <a href="#seguranca" className="hover:text-accent-600 dark:hover:text-accent-300">
-                Segurança &amp; LGPD
-              </a>
-              <a href="#como-funciona" className="hover:text-accent-600 dark:hover:text-accent-300">
-                Como Funciona
-              </a>
+              {FOOTER_NAV_LINKS.map((link, idx) => (
+                <a
+                  key={link.href}
+                  href={link.href}
+                  className="hover:text-accent-600 dark:hover:text-accent-300 transition-colors"
+                  style={{
+                    opacity: footerVisible ? 1 : 0.12,
+                    transition: `opacity 640ms cubic-bezier(0.22, 1, 0.36, 1) ${120 + idx * 105}ms, color 200ms ease`,
+                  }}
+                >
+                  {link.label}
+                </a>
+              ))}
               <a
                 href={APP_URL}
                 target="_blank"
                 rel="noreferrer"
                 className="inline-flex items-center gap-1 font-semibold text-accent-700 dark:text-accent-300 hover:underline"
+                style={{
+                  opacity: footerVisible ? 1 : 0.12,
+                  transition: `opacity 640ms cubic-bezier(0.22, 1, 0.36, 1) ${120 + FOOTER_NAV_LINKS.length * 105}ms`,
+                }}
               >
                 {APP_DISPLAY_DOMAIN}
                 <ArrowUpRight className="w-3 h-3" />
@@ -170,40 +256,30 @@ export const FaqAndCta: React.FC = () => {
 
           <div className="pt-5 border-t border-[var(--border-hairline)] flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-slate-500 dark:text-slate-400">
             <div className="flex flex-wrap items-center justify-center gap-4">
-              <a
-                href={`${APP_URL}sobre`}
-                target="_blank"
-                rel="noreferrer"
-                className="hover:text-accent-600 dark:hover:text-accent-300 transition-colors"
-              >
-                Sobre
-              </a>
-              <a
-                href={`${APP_URL}privacidade`}
-                target="_blank"
-                rel="noreferrer"
-                className="hover:text-accent-600 dark:hover:text-accent-300 transition-colors"
-              >
-                Privacidade
-              </a>
-              <a
-                href={`${APP_URL}cookies`}
-                target="_blank"
-                rel="noreferrer"
-                className="hover:text-accent-600 dark:hover:text-accent-300 transition-colors"
-              >
-                Cookies
-              </a>
-              <a
-                href={`${APP_URL}termos`}
-                target="_blank"
-                rel="noreferrer"
-                className="hover:text-accent-600 dark:hover:text-accent-300 transition-colors"
-              >
-                Termos de Uso
-              </a>
+              {FOOTER_LEGAL_LINKS.map((link, idx) => (
+                <a
+                  key={link.label}
+                  href={link.href}
+                  target="_blank"
+                  rel="noreferrer"
+                  className="hover:text-accent-600 dark:hover:text-accent-300 transition-colors"
+                  style={{
+                    opacity: footerVisible ? 1 : 0.12,
+                    transition: `opacity 640ms cubic-bezier(0.22, 1, 0.36, 1) ${260 + idx * 105}ms, color 200ms ease`,
+                  }}
+                >
+                  {link.label}
+                </a>
+              ))}
             </div>
-            <p>© {new Date().getFullYear()} Finance OS · Todos os direitos reservados</p>
+            <p
+              style={{
+                opacity: footerVisible ? 1 : 0.14,
+                transition: 'opacity 680ms cubic-bezier(0.22, 1, 0.36, 1) 520ms',
+              }}
+            >
+              © {new Date().getFullYear()} Finance OS · Todos os direitos reservados
+            </p>
           </div>
         </div>
       </footer>

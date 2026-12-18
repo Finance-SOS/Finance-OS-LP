@@ -18,41 +18,65 @@ import {
   KeyRound,
   Sparkles,
 } from 'lucide-react';
+import {
+  LineReveal,
+  MaskSlide,
+  Reveal,
+  ScrollDepthPanel,
+  ScrollHorizontalCard,
+  WordReveal,
+} from './MotionPrimitives';
 
 export const BentoFeatures: React.FC = () => {
   return (
-    <section id="funcionalidades" className="py-20 sm:py-28 scroll-mt-20">
+    <section id="funcionalidades" className="py-20 sm:py-28 scroll-mt-20 overflow-x-clip">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        {/* Section Header */}
+        {/* Section Header — Scroll-linked Caspian ghost-ink word sweep */}
         <div className="max-w-3xl">
-          <span className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-accent-50 dark:bg-accent-500/15 border border-accent-200/80 dark:border-accent-500/30 text-accent-700 dark:text-accent-300 text-xs font-semibold uppercase tracking-wider">
-            Ecossistema Finance OS v3.0
-          </span>
-          <h2 className="mt-4 text-3xl sm:text-5xl font-semibold text-slate-900 dark:text-white tracking-tight leading-[1.1]">
-            Cada centavo no lugar certo,{' '}
-            <span className="font-editorial italic font-normal text-accent-600 dark:text-accent-300">
-              sem atrito
+          <MaskSlide direction="up" delay={0} duration={620} className="inline-block">
+            <span className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-accent-50 dark:bg-accent-500/15 border border-accent-200/80 dark:border-accent-500/30 text-accent-700 dark:text-accent-300 text-xs font-semibold uppercase tracking-wider">
+              Ecossistema Finance OS v3.0
             </span>
-            .
+          </MaskSlide>
+          <h2 className="mt-4 text-3xl sm:text-5xl font-semibold text-slate-900 dark:text-white tracking-tight leading-[1.1]">
+            <WordReveal
+              ghostOpacity={0.16}
+              segments={[
+                { text: 'Cada centavo no lugar certo, ' },
+                {
+                  text: 'sem atrito',
+                  className: 'font-editorial italic font-normal text-accent-600 dark:text-accent-300',
+                },
+                { text: '.' },
+              ]}
+            />
           </h2>
-          <p className="mt-4 text-base sm:text-lg text-slate-600 dark:text-slate-300 leading-relaxed">
-            Projetado para substituir planilhas frágeis por um painel rápido, confiável e
-            sincronizado — do cafezinho avulso ao parcelamento de 240 meses.
-          </p>
+          <Reveal variant="ghost-fade" delay={140} duration={720}>
+            <p className="mt-4 text-base sm:text-lg text-slate-600 dark:text-slate-300 leading-relaxed">
+              Projetado para substituir planilhas frágeis por um painel rápido, confiável e
+              sincronizado — do cafezinho avulso ao parcelamento de 240 meses.
+            </p>
+          </Reveal>
         </div>
 
         {/* Asymmetric Bento Grid */}
         <div className="mt-12 grid grid-cols-1 md:grid-cols-6 lg:grid-cols-12 gap-5">
           {/* Card 1: Caixa ao Vivo & Carryover (Large 7 cols) */}
-          <div className="md:col-span-6 lg:col-span-7 velora-card p-6 sm:p-8 flex flex-col justify-between group hover:border-accent-300 dark:hover:border-accent-500/40 transition-colors">
+          <Reveal
+            variant="fade-up"
+            delay={40}
+            className="md:col-span-6 lg:col-span-7 velora-card caspian-card-hover p-6 sm:p-8 flex flex-col justify-between group hover:border-accent-300 dark:hover:border-accent-500/40"
+          >
             <div>
               <div className="flex items-center justify-between gap-3">
                 <span className="w-11 h-11 rounded-2xl bg-accent-50 dark:bg-accent-500/15 border border-accent-200/70 dark:border-accent-500/25 flex items-center justify-center text-accent-700 dark:text-accent-300">
                   <Landmark className="w-5 h-5" />
                 </span>
-                <span className="px-2.5 py-1 rounded-full bg-emerald-50 dark:bg-emerald-500/15 text-emerald-700 dark:text-emerald-300 text-[11px] font-semibold">
-                  Regra estrita de vencimento
-                </span>
+                <Reveal variant="scale-pop" delay={260}>
+                  <span className="inline-block px-2.5 py-1 rounded-full bg-emerald-50 dark:bg-emerald-500/15 text-emerald-700 dark:text-emerald-300 text-[11px] font-semibold">
+                    Regra estrita de vencimento
+                  </span>
+                </Reveal>
               </div>
               <h3 className="mt-5 text-xl sm:text-2xl font-semibold text-slate-900 dark:text-white">
                 Caixa ao vivo + saldo acumulado automático
@@ -65,39 +89,53 @@ export const BentoFeatures: React.FC = () => {
               </p>
             </div>
 
-            {/* Mini visual breakdown */}
+            {/* Mini visual breakdown — staggered left-to-right */}
             <div className="mt-6 grid grid-cols-1 sm:grid-cols-3 gap-3 pt-5 border-t border-slate-100 dark:border-white/8">
-              <div className="p-3 rounded-2xl bg-[var(--surface-subtle)] border border-[var(--border-hairline)]">
+              <Reveal
+                variant="fade-up"
+                delay={140}
+                className="p-3 rounded-2xl bg-(--surface-subtle) border border-(--border-hairline)"
+              >
                 <span className="text-[11px] text-slate-500 dark:text-slate-400">Saldo anterior</span>
                 <span className="block mt-1 text-base font-semibold font-mono-numbers text-slate-900 dark:text-white">
                   +R$ 1.650,00
                 </span>
-              </div>
-              <div className="p-3 rounded-2xl bg-[var(--surface-subtle)] border border-[var(--border-hairline)]">
+              </Reveal>
+              <Reveal
+                variant="fade-up"
+                delay={280}
+                className="p-3 rounded-2xl bg-(--surface-subtle) border border-(--border-hairline)"
+              >
                 <span className="text-[11px] text-slate-500 dark:text-slate-400">Receitas vencidas</span>
                 <span className="block mt-1 text-base font-semibold font-mono-numbers text-emerald-600 dark:text-emerald-400">
                   +R$ 9.800,00
                 </span>
-              </div>
-              <div className="p-3 rounded-2xl bg-accent-600 text-white">
+              </Reveal>
+              <Reveal
+                variant="fade-up"
+                delay={420}
+                className="p-3 rounded-2xl bg-accent-600 text-white"
+              >
                 <span className="text-[11px] text-white/75">Caixa Real Hoje</span>
                 <span className="block mt-1 text-base font-semibold font-mono-numbers">
                   R$ 7.329,60
                 </span>
-              </div>
+              </Reveal>
             </div>
-          </div>
+          </Reveal>
 
-          {/* Card 2: Realtime Sync Desktop ↔ Mobile (Dark Feature 5 cols) */}
-          <div className="md:col-span-6 lg:col-span-5 velora-dark-feature p-6 sm:p-8 text-white flex flex-col justify-between">
+          {/* Card 2: Realtime Sync Desktop ↔ Mobile — Caspian scroll-scrubbed blur-to-sharp dark panel */}
+          <ScrollDepthPanel className="md:col-span-6 lg:col-span-5 velora-dark-feature caspian-card-hover p-6 sm:p-8 text-white flex flex-col justify-between">
             <div>
               <div className="flex items-center justify-between gap-2">
                 <span className="w-11 h-11 rounded-2xl bg-white/12 border border-white/20 flex items-center justify-center text-emerald-300">
                   <RefreshCw className="w-5 h-5" />
                 </span>
-                <span className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-white/10 border border-white/15 text-[11px] font-medium text-teal-200">
-                  Tempo real
-                </span>
+                <Reveal variant="scale-pop" delay={300}>
+                  <span className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-white/10 border border-white/15 text-[11px] font-medium text-teal-200">
+                    Tempo real
+                  </span>
+                </Reveal>
               </div>
               <h3 className="mt-5 text-xl sm:text-2xl font-semibold">
                 Sincronização instantânea Desktop ↔ Mobile
@@ -109,9 +147,9 @@ export const BentoFeatures: React.FC = () => {
               </p>
             </div>
 
-            {/* Visual device bridge */}
+            {/* Visual device bridge with architectural leader line draw */}
             <div className="mt-6 p-4 rounded-2xl bg-white/[0.07] border border-white/12 space-y-3">
-              <div className="flex items-center justify-between">
+              <div className="flex items-center justify-between gap-2">
                 <div className="flex items-center gap-2">
                   <span className="w-8 h-8 rounded-xl bg-white/12 flex items-center justify-center">
                     <Laptop className="w-4 h-4 text-white" />
@@ -122,8 +160,12 @@ export const BentoFeatures: React.FC = () => {
                   </div>
                 </div>
 
-                <div className="flex flex-col items-center">
-                  <ArrowLeftRight className="w-4 h-4 text-emerald-300" />
+                <div className="flex-1 flex flex-col items-center px-2">
+                  <div className="w-full flex items-center gap-1.5">
+                    <LineReveal orientation="x" origin="left" delay={260} className="h-px flex-1" lineClassName="bg-emerald-300/50" />
+                    <ArrowLeftRight className="w-4 h-4 text-emerald-300 shrink-0" />
+                    <LineReveal orientation="x" origin="right" delay={260} className="h-px flex-1" lineClassName="bg-emerald-300/50" />
+                  </div>
                   <span className="text-[9.5px] font-mono text-emerald-300/90 mt-0.5">Auto sync</span>
                 </div>
 
@@ -146,19 +188,25 @@ export const BentoFeatures: React.FC = () => {
                 </span>
               </div>
             </div>
-          </div>
+          </ScrollDepthPanel>
 
           {/* Card 2.5: Assistente Financeiro 100% Local (7 cols) */}
-          <div className="md:col-span-6 lg:col-span-7 velora-card p-6 sm:p-8 flex flex-col justify-between hover:border-accent-300 dark:hover:border-accent-500/40 transition-colors">
+          <Reveal
+            variant="fade-up"
+            delay={40}
+            className="md:col-span-6 lg:col-span-7 velora-card caspian-card-hover p-6 sm:p-8 flex flex-col justify-between hover:border-accent-300 dark:hover:border-accent-500/40"
+          >
             <div>
               <div className="flex items-center justify-between gap-3 flex-wrap">
                 <span className="w-11 h-11 rounded-2xl bg-sky-50 dark:bg-sky-500/15 border border-sky-200/70 dark:border-sky-500/25 flex items-center justify-center text-sky-600 dark:text-sky-300">
                   <Bot className="w-5 h-5" />
                 </span>
-                <span className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-emerald-50 dark:bg-emerald-500/15 text-emerald-700 dark:text-emerald-300 text-[11px] font-semibold">
-                  <ShieldCheck className="w-3.5 h-3.5" />
-                  100% Local · Sem API externa
-                </span>
+                <Reveal variant="scale-pop" delay={260}>
+                  <span className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-emerald-50 dark:bg-emerald-500/15 text-emerald-700 dark:text-emerald-300 text-[11px] font-semibold">
+                    <ShieldCheck className="w-3.5 h-3.5" />
+                    100% Local · Sem API externa
+                  </span>
+                </Reveal>
               </div>
               <h3 className="mt-5 text-xl sm:text-2xl font-semibold text-slate-900 dark:text-white">
                 Assistente Financeiro por mensagem, direto no dispositivo
@@ -177,9 +225,13 @@ export const BentoFeatures: React.FC = () => {
               </p>
             </div>
 
-            {/* Mini visual conversation snippet */}
+            {/* Mini visual conversation snippet — staggered */}
             <div className="mt-6 grid grid-cols-1 sm:grid-cols-2 gap-3 pt-5 border-t border-slate-100 dark:border-white/8">
-              <div className="p-3.5 rounded-2xl bg-[var(--surface-subtle)] border border-[var(--border-hairline)]">
+              <Reveal
+                variant="fade-up"
+                delay={180}
+                className="p-3.5 rounded-2xl bg-(--surface-subtle) border border-(--border-hairline)"
+              >
                 <span className="text-[10.5px] font-semibold uppercase tracking-wider text-slate-400">
                   Você envia
                 </span>
@@ -189,8 +241,12 @@ export const BentoFeatures: React.FC = () => {
                 <p className="mt-1 text-[11px] text-slate-500 dark:text-slate-400">
                   Ou: &ldquo;Posso comprar celular de 2400 em 12x?&rdquo;
                 </p>
-              </div>
-              <div className="p-3.5 rounded-2xl bg-accent-50/80 dark:bg-accent-500/12 border border-accent-200/80 dark:border-accent-500/25">
+              </Reveal>
+              <Reveal
+                variant="fade-up"
+                delay={340}
+                className="p-3.5 rounded-2xl bg-accent-50/80 dark:bg-accent-500/12 border border-accent-200/80 dark:border-accent-500/25"
+              >
                 <div className="flex items-center justify-between text-[10.5px] font-semibold text-accent-700 dark:text-accent-300">
                   <span className="inline-flex items-center gap-1">
                     <Sparkles className="w-3 h-3" /> Revisão pronta
@@ -203,12 +259,16 @@ export const BentoFeatures: React.FC = () => {
                 <p className="mt-0.5 text-[11px] text-slate-600 dark:text-slate-300">
                   Alterne Pendente/Pago e salve em 1 toque.
                 </p>
-              </div>
+              </Reveal>
             </div>
-          </div>
+          </Reveal>
 
           {/* Card 2.6: App Android Nativo & Credential Manager (5 cols) */}
-          <div className="md:col-span-6 lg:col-span-5 velora-card p-6 sm:p-8 flex flex-col justify-between hover:border-accent-300 dark:hover:border-accent-500/40 transition-colors">
+          <Reveal
+            variant="fade-up"
+            delay={180}
+            className="md:col-span-6 lg:col-span-5 velora-card caspian-card-hover p-6 sm:p-8 flex flex-col justify-between hover:border-accent-300 dark:hover:border-accent-500/40"
+          >
             <div>
               <div className="flex items-center justify-between gap-2">
                 <span className="w-11 h-11 rounded-2xl bg-emerald-50 dark:bg-emerald-500/15 border border-emerald-200/70 dark:border-emerald-500/25 flex items-center justify-center text-emerald-600 dark:text-emerald-300">
@@ -228,7 +288,7 @@ export const BentoFeatures: React.FC = () => {
               </p>
             </div>
 
-            <div className="mt-6 p-4 rounded-2xl bg-[var(--surface-subtle)] border border-[var(--border-hairline)] space-y-2.5">
+            <div className="mt-6 p-4 rounded-2xl bg-(--surface-subtle) border border-(--border-hairline) space-y-2.5">
               <div className="flex items-center gap-2.5">
                 <span className="w-8 h-8 rounded-xl bg-accent-50 dark:bg-accent-500/15 text-accent-700 dark:text-accent-300 flex items-center justify-center shrink-0">
                   <KeyRound className="w-4 h-4" />
@@ -254,10 +314,13 @@ export const BentoFeatures: React.FC = () => {
                 </span>
               </div>
             </div>
-          </div>
+          </Reveal>
 
-          {/* Card 3: Faturas Inteligentes & CSV/OFX (4 cols) */}
-          <div className="md:col-span-3 lg:col-span-4 velora-card p-6 flex flex-col justify-between hover:border-accent-300 dark:hover:border-accent-500/40 transition-colors">
+          {/* 3-Col Row: Caspian scroll-driven far-right horizontal card glide ("Trusted by leading brands") */}
+          <ScrollHorizontalCard
+            index={0}
+            className="md:col-span-3 lg:col-span-4 velora-card caspian-card-hover p-6 flex flex-col justify-between hover:border-accent-300 dark:hover:border-accent-500/40"
+          >
             <div>
               <span className="w-10 h-10 rounded-xl bg-orange-50 dark:bg-orange-500/15 border border-orange-200/70 dark:border-orange-500/25 flex items-center justify-center text-orange-600 dark:text-orange-300">
                 <Receipt className="w-5 h-5" />
@@ -282,10 +345,12 @@ export const BentoFeatures: React.FC = () => {
                 Desfazer (Undo)
               </span>
             </div>
-          </div>
+          </ScrollHorizontalCard>
 
-          {/* Card 4: Alertas Proativos (4 cols) */}
-          <div className="md:col-span-3 lg:col-span-4 velora-card p-6 flex flex-col justify-between hover:border-accent-300 dark:hover:border-accent-500/40 transition-colors">
+          <ScrollHorizontalCard
+            index={1}
+            className="md:col-span-3 lg:col-span-4 velora-card caspian-card-hover p-6 flex flex-col justify-between hover:border-accent-300 dark:hover:border-accent-500/40"
+          >
             <div>
               <span className="w-10 h-10 rounded-xl bg-amber-50 dark:bg-amber-500/15 border border-amber-200/70 dark:border-amber-500/25 flex items-center justify-center text-amber-600 dark:text-amber-300">
                 <BellRing className="w-5 h-5" />
@@ -303,10 +368,12 @@ export const BentoFeatures: React.FC = () => {
               <span className="font-medium">Internet Fibra · vence amanhã</span>
               <span className="font-mono-numbers font-semibold">R$ 129,90</span>
             </div>
-          </div>
+          </ScrollHorizontalCard>
 
-          {/* Card 5: Mapa de Parcelamentos (4 cols) */}
-          <div className="md:col-span-3 lg:col-span-4 velora-card p-6 flex flex-col justify-between hover:border-accent-300 dark:hover:border-accent-500/40 transition-colors">
+          <ScrollHorizontalCard
+            index={2}
+            className="md:col-span-3 lg:col-span-4 velora-card caspian-card-hover p-6 flex flex-col justify-between hover:border-accent-300 dark:hover:border-accent-500/40"
+          >
             <div>
               <span className="w-10 h-10 rounded-xl bg-violet-50 dark:bg-violet-500/15 border border-violet-200/70 dark:border-violet-500/25 flex items-center justify-center text-violet-600 dark:text-violet-300">
                 <CalendarRange className="w-5 h-5" />
@@ -325,10 +392,13 @@ export const BentoFeatures: React.FC = () => {
                 +R$ 690,00/mês livres
               </span>
             </div>
-          </div>
+          </ScrollHorizontalCard>
 
-          {/* Card 6: Simulador de Compras Futuras (6 cols) */}
-          <div className="md:col-span-3 lg:col-span-6 velora-card p-6 flex flex-col sm:flex-row items-start gap-5 hover:border-accent-300 dark:hover:border-accent-500/40 transition-colors">
+          {/* Bottom 2-Col Row — Caspian horizontal glide */}
+          <ScrollHorizontalCard
+            index={0}
+            className="md:col-span-3 lg:col-span-6 velora-card caspian-card-hover p-6 flex flex-col sm:flex-row items-start gap-5 hover:border-accent-300 dark:hover:border-accent-500/40"
+          >
             <span className="w-11 h-11 rounded-2xl bg-sky-50 dark:bg-sky-500/15 border border-sky-200/70 dark:border-sky-500/25 flex items-center justify-center text-sky-600 dark:text-sky-300 shrink-0">
               <ShoppingBag className="w-5 h-5" />
             </span>
@@ -342,10 +412,12 @@ export const BentoFeatures: React.FC = () => {
                 em fatura real com 1 clique.
               </p>
             </div>
-          </div>
+          </ScrollHorizontalCard>
 
-          {/* Card 7: Metas de Economia (6 cols) */}
-          <div className="md:col-span-6 lg:col-span-6 velora-card p-6 flex flex-col sm:flex-row items-start gap-5 hover:border-accent-300 dark:hover:border-accent-500/40 transition-colors">
+          <ScrollHorizontalCard
+            index={1}
+            className="md:col-span-6 lg:col-span-6 velora-card caspian-card-hover p-6 flex flex-col sm:flex-row items-start gap-5 hover:border-accent-300 dark:hover:border-accent-500/40"
+          >
             <span className="w-11 h-11 rounded-2xl bg-emerald-50 dark:bg-emerald-500/15 border border-emerald-200/70 dark:border-emerald-500/25 flex items-center justify-center text-emerald-600 dark:text-emerald-300 shrink-0">
               <PiggyBank className="w-5 h-5" />
             </span>
@@ -359,7 +431,7 @@ export const BentoFeatures: React.FC = () => {
                 próximo bloco.
               </p>
             </div>
-          </div>
+          </ScrollHorizontalCard>
         </div>
       </div>
     </section>
