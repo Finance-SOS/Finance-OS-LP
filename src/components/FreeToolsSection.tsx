@@ -1,4 +1,4 @@
-import React from 'react';
+import React from "react";
 import {
   Calculator,
   BookOpen,
@@ -8,90 +8,102 @@ import {
   ArrowUpRight,
   Clock,
   Sparkles,
-} from 'lucide-react';
-import { CALCULATORS_URL, GUIDES_URL } from '../lib/themes';
+} from "lucide-react";
+import { CALCULATORS_URL, GUIDES_URL } from "../lib/themes";
 import {
   MaskSlide,
   Reveal,
   ScrollDepthPanel,
   ScrollHorizontalCard,
   WordReveal,
-} from './MotionPrimitives';
+} from "./MotionPrimitives";
 
 const FREE_CALCULATORS = [
   {
     icon: TrendingUp,
-    title: 'Juros Compostos',
-    tag: 'Patrimônio',
+    title: "Juros Compostos",
+    tag: "Patrimônio",
     description:
-      'Simule valor inicial, aporte mensal, taxa anual equivalente e prazo em anos para enxergar quanto vem dos aportes e quanto nasce dos juros.',
-    accent: 'text-emerald-600 dark:text-emerald-300 bg-emerald-50 dark:bg-emerald-500/15 border-emerald-200/70 dark:border-emerald-500/25',
+      "Simule valor inicial, aporte mensal, taxa anual equivalente e prazo em anos para enxergar quanto vem dos aportes e quanto nasce dos juros.",
+    accent:
+      "text-emerald-600 dark:text-emerald-300 bg-emerald-50 dark:bg-emerald-500/15 border-emerald-200/70 dark:border-emerald-500/25",
   },
   {
     icon: PieChart,
-    title: 'Regra 50/30/20',
-    tag: 'Orçamento',
+    title: "Regra 50/30/20",
+    tag: "Orçamento",
     description:
-      'Divida sua renda líquida entre necessidades essenciais, estilo de vida e metas com proporções ajustáveis à sua realidade.',
-    accent: 'text-sky-600 dark:text-sky-300 bg-sky-50 dark:bg-sky-500/15 border-sky-200/70 dark:border-sky-500/25',
+      "Divida sua renda líquida entre necessidades essenciais, estilo de vida e metas com proporções ajustáveis à sua realidade.",
+    accent:
+      "text-sky-600 dark:text-sky-300 bg-sky-50 dark:bg-sky-500/15 border-sky-200/70 dark:border-sky-500/25",
   },
   {
     icon: Shield,
-    title: 'Reserva de Emergência',
-    tag: 'Segurança',
+    title: "Reserva de Emergência",
+    tag: "Segurança",
     description:
-      'Calcule o alvo ideal (4, 6 ou 10 meses) conforme seu perfil (Estável, CLT ou Autônomo) e descubra em quantos meses você chega lá.',
-    accent: 'text-violet-600 dark:text-violet-300 bg-violet-50 dark:bg-violet-500/15 border-violet-200/70 dark:border-violet-500/25',
+      "Calcule o alvo ideal (4, 6 ou 10 meses) conforme seu perfil (Estável, CLT ou Autônomo) e descubra em quantos meses você chega lá.",
+    accent:
+      "text-violet-600 dark:text-violet-300 bg-violet-50 dark:bg-violet-500/15 border-violet-200/70 dark:border-violet-500/25",
   },
 ];
 
 const PRACTICAL_GUIDES = [
   {
-    slug: 'metodo-50-30-20',
-    category: 'Orçamento',
-    title: 'Método 50/30/20 na prática: divida sua renda sem complicação',
+    slug: "metodo-50-30-20",
+    category: "Orçamento",
+    title: "Método 50/30/20 na prática: divida sua renda sem complicação",
     minutes: 5,
   },
   {
-    slug: 'reserva-de-emergencia',
-    category: 'Reserva',
-    title: 'Reserva de emergência: quanto guardar, onde deixar e como começar',
+    slug: "reserva-de-emergencia",
+    category: "Reserva",
+    title: "Reserva de emergência: quanto guardar, onde deixar e como começar",
     minutes: 6,
   },
   {
-    slug: 'organizar-faturas-parceladas',
-    category: 'Cartão & Faturas',
-    title: 'Faturas parceladas e cartão: como evitar o efeito bola de neve',
+    slug: "organizar-faturas-parceladas",
+    category: "Cartão & Faturas",
+    title: "Faturas parceladas e cartão: como evitar o efeito bola de neve",
     minutes: 5,
   },
   {
-    slug: 'gastos-fixos-vs-variaveis',
-    category: 'Orçamento',
-    title: 'Gastos fixos vs. variáveis: encontre vazamentos no orçamento',
+    slug: "gastos-fixos-vs-variaveis",
+    category: "Orçamento",
+    title: "Gastos fixos vs. variáveis: encontre vazamentos no orçamento",
     minutes: 4,
   },
   {
-    slug: 'juros-compostos-na-pratica',
-    category: 'Investimentos',
-    title: 'Juros compostos explicados: por que o tempo vale mais que aportes altos',
+    slug: "juros-compostos-na-pratica",
+    category: "Investimentos",
+    title:
+      "Juros compostos explicados: por que o tempo vale mais que aportes altos",
     minutes: 5,
   },
   {
-    slug: 'metas-financeiras-realistas',
-    category: 'Metas',
-    title: 'Como definir metas financeiras que você realmente cumpre no ano',
+    slug: "metas-financeiras-realistas",
+    category: "Metas",
+    title: "Como definir metas financeiras que você realmente cumpre no ano",
     minutes: 4,
   },
 ];
 
 export const FreeToolsSection: React.FC = () => {
   return (
-    <section id="recursos-gratuitos" className="py-20 sm:py-26 scroll-mt-20 overflow-x-clip">
+    <section
+      id="recursos-gratuitos"
+      className="py-20 sm:py-26 scroll-mt-20 overflow-x-clip"
+    >
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         {/* Section Header */}
         <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-6">
           <div className="max-w-3xl">
-            <MaskSlide direction="up" delay={0} duration={620} className="inline-block">
+            <MaskSlide
+              direction="up"
+              delay={0}
+              duration={620}
+              className="inline-block"
+            >
               <span className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-accent-50 dark:bg-accent-500/15 border border-accent-200/80 dark:border-accent-500/30 text-accent-700 dark:text-accent-300 text-xs font-semibold uppercase tracking-wider">
                 <Sparkles className="w-3.5 h-3.5" />
                 Acesso Livre · Sem Login
@@ -101,20 +113,22 @@ export const FreeToolsSection: React.FC = () => {
               <WordReveal
                 ghostOpacity={0.16}
                 segments={[
-                  { text: 'Calculadoras e guias práticos ' },
+                  { text: "Calculadoras e guias práticos " },
                   {
-                    text: 'abertos a todos',
-                    className: 'font-editorial italic font-normal text-accent-600 dark:text-accent-300',
+                    text: "abertos a todos",
+                    className:
+                      "font-editorial italic font-normal text-accent-600 dark:text-accent-300",
                   },
-                  { text: '.' },
+                  { text: "." },
                 ]}
               />
             </h2>
             <Reveal variant="ghost-fade" delay={140} duration={720}>
               <p className="mt-4 text-base sm:text-lg text-slate-600 dark:text-slate-300 leading-relaxed">
-                Antes mesmo de criar sua conta, o Finance OS oferece calculadoras interativas e
-                guias objetivos em português para planejar orçamento, reserva, parcelamentos e
-                patrimônio direto no navegador.
+                Antes mesmo de criar sua conta, o Finance OS oferece
+                calculadoras interativas e guias objetivos em português para
+                planejar orçamento, reserva, parcelamentos e patrimônio direto
+                no navegador.
               </p>
             </Reveal>
           </div>
@@ -202,7 +216,8 @@ export const FreeToolsSection: React.FC = () => {
                   6 Guias Práticos de Finanças Pessoais
                 </h3>
                 <p className="text-xs text-slate-500 dark:text-slate-400">
-                  Leitura rápida, exemplos reais em reais e resumos acionáveis — direto em osfinance.com.br/guias
+                  Leitura rápida, exemplos reais em reais e resumos acionáveis —
+                  direto em osfinance.com.br/guias
                 </p>
               </div>
             </div>
@@ -224,7 +239,7 @@ export const FreeToolsSection: React.FC = () => {
                   href={`${GUIDES_URL}/${guide.slug}`}
                   target="_blank"
                   rel="noreferrer"
-                  className="group h-full flex flex-col justify-between gap-3 p-4 rounded-2xl bg-[var(--surface-subtle)] border border-[var(--border-hairline)] hover:border-accent-300 dark:hover:border-accent-500/40 caspian-card-hover"
+                  className="group h-full flex flex-col justify-between gap-3 p-4 rounded-2xl bg-(--surface-subtle) border border-(--border-hairline) hover:border-accent-300 dark:hover:border-accent-500/40 caspian-card-hover"
                 >
                   <div>
                     <div className="flex items-center justify-between gap-2 text-[10.5px]">

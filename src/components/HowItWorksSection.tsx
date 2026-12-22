@@ -1,4 +1,4 @@
-import React from 'react';
+import React from "react";
 import {
   UserPlus,
   FileUp,
@@ -16,8 +16,12 @@ import {
   Download,
   BadgeCheck,
   TrendingUp,
-} from 'lucide-react';
-import { APP_URL, APP_DISPLAY_DOMAIN, ANDROID_APK_RELEASE_URL } from '../lib/themes';
+} from "lucide-react";
+import {
+  APP_URL,
+  APP_DISPLAY_DOMAIN,
+  ANDROID_APK_RELEASE_URL,
+} from "../lib/themes";
 import {
   LineReveal,
   MaskSlide,
@@ -25,55 +29,65 @@ import {
   ScrollDepthPanel,
   WordReveal,
   useReveal,
-} from './MotionPrimitives';
+} from "./MotionPrimitives";
 
 const STEPS = [
   {
-    number: '01',
+    number: "01",
     icon: UserPlus,
-    title: 'Entre com Google em 1 clique ou crie sua conta',
+    title: "Entre com Google em 1 clique ou crie sua conta",
     description:
-      'Acesse osfinance.com.br com sua conta Google ou e-mail e senha forte — sem pedir senha do banco e já com categorias prontas (ou use as calculadoras e guias sem login).',
+      "Acesse osfinance.com.br com sua conta Google ou e-mail e senha forte — sem pedir senha do banco e já com categorias prontas (ou use as calculadoras e guias sem login).",
   },
   {
-    number: '02',
+    number: "02",
     icon: FileUp,
-    title: 'Importe extratos, lance pelo Assistente ou ajuste o Caixa',
+    title: "Importe extratos, lance pelo Assistente ou ajuste o Caixa",
     description:
       'Traga faturas em CSV/OFX, organize Receitas em aba dedicada, antecipe parcelas com desconto ou mande uma mensagem ao Assistente Local (ex.: "Gastei 45,90 no iFood").',
   },
   {
-    number: '03',
+    number: "03",
     icon: Smartphone,
-    title: 'Use no PWA ou baixe o APK Android assinado',
+    title: "Use no PWA ou baixe o APK Android assinado",
     description:
-      'Instale como PWA no iOS/Desktop ou baixe o APK Android oficial nas GitHub Releases (R8, offline-first e Gerenciador de Senhas do Google) com sincronização em tempo real.',
+      "Instale como PWA no iOS/Desktop ou baixe o APK Android oficial nas GitHub Releases (R8, offline-first e Gerenciador de Senhas do Google) com sincronização em tempo real.",
   },
 ];
 
 const EXTRAS = [
-  { icon: Bot, label: 'Assistente 100% Local', waveOrder: 0 },
-  { icon: KeyRound, label: 'Login Google & Senhas', waveOrder: 3 },
-  { icon: Search, label: 'Busca Global (Ctrl+K)', waveOrder: 1 },
-  { icon: TrendingUp, label: 'Aba dedicada de Receitas', waveOrder: 5 },
-  { icon: BadgeCheck, label: 'Quitação antecipada c/ desc.', waveOrder: 2 },
-  { icon: Calculator, label: 'Calculadora integrada', waveOrder: 6 },
-  { icon: StickyNote, label: 'Bloco de notas financeiras', waveOrder: 4 },
-  { icon: FolderKanban, label: 'Pastas & tetos por categoria', waveOrder: 7 },
-  { icon: CreditCard, label: 'Múltiplas contas e moedas', waveOrder: 8 },
-  { icon: Printer, label: 'Relatórios em PDF & CSV', waveOrder: 9 },
+  { icon: Bot, label: "Assistente 100% Local", waveOrder: 0 },
+  { icon: KeyRound, label: "Login Google & Senhas", waveOrder: 3 },
+  { icon: Search, label: "Busca Global (Ctrl+K)", waveOrder: 1 },
+  { icon: TrendingUp, label: "Aba dedicada de Receitas", waveOrder: 5 },
+  { icon: BadgeCheck, label: "Quitação antecipada c/ desc.", waveOrder: 2 },
+  { icon: Calculator, label: "Calculadora integrada", waveOrder: 6 },
+  { icon: StickyNote, label: "Bloco de notas financeiras", waveOrder: 4 },
+  { icon: FolderKanban, label: "Pastas & tetos por categoria", waveOrder: 7 },
+  { icon: CreditCard, label: "Múltiplas contas e moedas", waveOrder: 8 },
+  { icon: Printer, label: "Relatórios em PDF & CSV", waveOrder: 9 },
 ];
 
 export const HowItWorksSection: React.FC = () => {
-  const { ref: extrasRef, visible: extrasVisible } = useReveal({ threshold: 0.16 });
+  const { ref: extrasRef, visible: extrasVisible } = useReveal({
+    threshold: 0.16,
+  });
 
   return (
-    <section id="como-funciona" className="py-20 sm:py-28 bg-grid-pattern scroll-mt-20 overflow-x-clip">
+    <section
+      id="como-funciona"
+      className="py-20 sm:py-28 bg-grid-pattern scroll-mt-20 overflow-x-clip"
+    >
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 items-start">
           {/* Left: 3 Steps (Caspian Platform Lifecycle sequential top-to-bottom illumination + rule draw) */}
           <div className="lg:col-span-7 space-y-6">
-            <MaskSlide direction="up" delay={0} duration={620} className="inline-block">
+            <MaskSlide
+              direction="up"
+              delay={0}
+              duration={620}
+              className="inline-block"
+            >
               <span className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-accent-50 dark:bg-accent-500/15 border border-accent-200/80 dark:border-accent-500/30 text-accent-700 dark:text-accent-300 text-xs font-semibold uppercase tracking-wider">
                 Simples do primeiro minuto
               </span>
@@ -83,20 +97,22 @@ export const HowItWorksSection: React.FC = () => {
               <WordReveal
                 ghostOpacity={0.16}
                 segments={[
-                  { text: 'Comece a usar agora, ' },
+                  { text: "Comece a usar agora, " },
                   {
-                    text: 'em qualquer dispositivo',
-                    className: 'font-editorial italic font-normal text-accent-600 dark:text-accent-300',
+                    text: "em qualquer dispositivo",
+                    className:
+                      "font-editorial italic font-normal text-accent-600 dark:text-accent-300",
                   },
-                  { text: '.' },
+                  { text: "." },
                 ]}
               />
             </h2>
 
             <Reveal variant="ghost-fade" delay={140} duration={720}>
               <p className="text-base text-slate-600 dark:text-slate-300 leading-relaxed max-w-2xl">
-                Use direto no navegador, instale como PWA ou rode o app Android nativo com abertura
-                instantânea offline-first e experiência fluida em qualquer tela.
+                Use direto no navegador, instale como PWA ou rode o app Android
+                nativo com abertura instantânea offline-first e experiência
+                fluida em qualquer tela.
               </p>
             </Reveal>
 
@@ -160,27 +176,59 @@ export const HowItWorksSection: React.FC = () => {
                 Seu painel financeiro pronto para uso
               </h3>
               <p className="mt-2 text-sm text-white/80 leading-relaxed">
-                Acesse sua conta de qualquer navegador no trabalho, em casa ou direto do celular
-                com barra inferior otimizada para o polegar.
+                Acesse sua conta de qualquer navegador no trabalho, em casa ou
+                direto do celular com barra inferior otimizada para o polegar.
               </p>
 
               {/* 3 Platform tiles — Caspian left-to-right ghost-to-crisp wave (SAP 3-column signature) */}
               <div className="mt-6 grid grid-cols-3 gap-2 text-center">
-                <Reveal variant="ghost-fade" delay={140} duration={720} className="velora-glass rounded-2xl p-3">
-                  <span className="block text-lg font-semibold font-mono-numbers">Desktop</span>
-                  <span className="text-[10.5px] text-white/70">Web &amp; PWA</span>
+                <Reveal
+                  variant="ghost-fade"
+                  delay={140}
+                  duration={720}
+                  className="velora-glass rounded-2xl p-3"
+                >
+                  <span className="block text-lg font-semibold font-mono-numbers">
+                    Desktop
+                  </span>
+                  <span className="text-[10.5px] text-white/70">
+                    Web &amp; PWA
+                  </span>
                 </Reveal>
-                <Reveal variant="ghost-fade" delay={300} duration={720} className="velora-glass rounded-2xl p-3">
-                  <span className="block text-lg font-semibold font-mono-numbers">Mobile</span>
-                  <span className="text-[10.5px] text-white/70">APK Android · PWA iOS</span>
+                <Reveal
+                  variant="ghost-fade"
+                  delay={300}
+                  duration={720}
+                  className="velora-glass rounded-2xl p-3"
+                >
+                  <span className="block text-lg font-semibold font-mono-numbers">
+                    Mobile
+                  </span>
+                  <span className="text-[10.5px] text-white/70">
+                    APK Android · PWA iOS
+                  </span>
                 </Reveal>
-                <Reveal variant="ghost-fade" delay={460} duration={720} className="velora-glass rounded-2xl p-3">
-                  <span className="block text-lg font-semibold font-mono-numbers">Offline</span>
-                  <span className="text-[10.5px] text-white/70">Bundle &amp; Fila local</span>
+                <Reveal
+                  variant="ghost-fade"
+                  delay={460}
+                  duration={720}
+                  className="velora-glass rounded-2xl p-3"
+                >
+                  <span className="block text-lg font-semibold font-mono-numbers">
+                    Offline
+                  </span>
+                  <span className="text-[10.5px] text-white/70">
+                    Bundle &amp; Fila local
+                  </span>
                 </Reveal>
               </div>
 
-              <MaskSlide direction="up" delay={360} duration={660} className="mt-6">
+              <MaskSlide
+                direction="up"
+                delay={360}
+                duration={660}
+                className="mt-6"
+              >
                 <div className="space-y-2.5">
                   <a
                     href={APP_URL}
@@ -205,17 +253,24 @@ export const HowItWorksSection: React.FC = () => {
             </ScrollDepthPanel>
 
             {/* Extra Productivity Tools — Caspian scattered diagonal opacity wave */}
-            <Reveal variant="fade-up" delay={180} className="velora-card p-5 sm:p-6">
+            <Reveal
+              variant="fade-up"
+              delay={180}
+              className="velora-card p-5 sm:p-6"
+            >
               <span className="block text-xs font-semibold uppercase tracking-wider text-slate-500 dark:text-slate-400 mb-3.5">
                 Ferramentas extras já incluídas
               </span>
-              <div ref={extrasRef} className="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+              <div
+                ref={extrasRef}
+                className="grid grid-cols-1 sm:grid-cols-2 gap-2.5"
+              >
                 {EXTRAS.map((item) => {
                   const Icon = item.icon;
                   return (
                     <div
                       key={item.label}
-                      className="flex items-center gap-2.5 px-3 py-2.5 rounded-xl bg-[var(--surface-subtle)] border border-[var(--border-hairline)] text-xs font-medium text-slate-700 dark:text-slate-200"
+                      className="flex items-center gap-2.5 px-3 py-2.5 rounded-xl bg-(--surface-subtle) border border-(--border-hairline) text-xs font-medium text-slate-700 dark:text-slate-200"
                       style={{
                         opacity: extrasVisible ? 1 : 0,
                         transition: `opacity 640ms cubic-bezier(0.22, 1, 0.36, 1) ${120 + item.waveOrder * 90}ms`,
