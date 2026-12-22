@@ -28,11 +28,11 @@ const METRICS = [
 const PILLARS = [
   {
     icon: KeyRound,
-    title: 'Autenticação & Anti-Força Bruta',
+    title: 'Autenticação, Google Sign-In & Sessão',
     points: [
-      'Senhas protegidas com hash criptográfico irreversível e política de senha forte',
+      'Login com Google em 1 clique (Google Identity Services) ou senha forte com hash bcryptjs',
       'Integração nativa com o Gerenciador de Senhas do Google (Android Credential Manager & Web)',
-      'Sessões autenticadas com encerramento remoto de todos os dispositivos conectados',
+      'Aviso e desconexão automática por inatividade com contagem regressiva + encerramento remoto global',
       'Bloqueio atômico contra força bruta e recuperação segura por código OTP de 6 dígitos',
     ],
   },
@@ -48,22 +48,22 @@ const PILLARS = [
   },
   {
     icon: FileCheck2,
-    title: 'Conformidade LGPD Completa',
+    title: 'Conformidade LGPD & Consent Mode V2',
     points: [
-      'Transparência total com páginas dedicadas de Privacidade, Cookies e Termos',
-      'Central granular de cookies com consentimento explícito (opt-in)',
+      'Páginas públicas transparentes de Sobre, Privacidade, Cookies, Termos, Guias e Calculadoras',
+      'Central granular de cookies com Consent Mode V2 (opt-in estrito para análise e anúncios)',
       'Exportação completa de portabilidade dos seus dados em JSON a qualquer momento',
-      'Exclusão definitiva da conta e de todo o histórico financeiro em 1 clique',
+      'Exclusão definitiva da conta e de todas as 11 coleções financeiras em 1 clique',
     ],
   },
   {
     icon: DatabaseZap,
-    title: 'Confiabilidade & Disponibilidade',
+    title: 'Confiabilidade & Qualidade Verificada',
     points: [
       'Reconexão automática, retry por domínio e recuperação inteligente contra oscilações de rede',
-      'Anexos otimizados com visualização segura e exportação protegida de planilhas',
+      'Anexos comprimidos com visualização segura via Blob URL e exportação protegida contra formula injection',
       'Logs estruturados sem exposição de dados pessoais identificáveis (PII)',
-      'Rotinas automatizadas de backup, CI de segurança e auditoria contínua (0 vulnerabilidades)',
+      '172 testes automatizados (Vitest), backup automatizado e CI semanal de segurança (0 vulnerabilidades)',
     ],
   },
 ];

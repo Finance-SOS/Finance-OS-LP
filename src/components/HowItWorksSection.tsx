@@ -13,8 +13,11 @@ import {
   Printer,
   Globe,
   KeyRound,
+  Download,
+  BadgeCheck,
+  TrendingUp,
 } from 'lucide-react';
-import { APP_URL, APP_DISPLAY_DOMAIN } from '../lib/themes';
+import { APP_URL, APP_DISPLAY_DOMAIN, ANDROID_APK_RELEASE_URL } from '../lib/themes';
 import {
   LineReveal,
   MaskSlide,
@@ -28,35 +31,37 @@ const STEPS = [
   {
     number: '01',
     icon: UserPlus,
-    title: 'Crie sua conta em segundos',
+    title: 'Entre com Google em 1 clique ou crie sua conta',
     description:
-      'Acesse osfinance.com.br pelo computador ou celular. Sem burocracia, sem pedir senha do banco e com categorias já prontas para começar.',
+      'Acesse osfinance.com.br com sua conta Google ou e-mail e senha forte — sem pedir senha do banco e já com categorias prontas (ou use as calculadoras e guias sem login).',
   },
   {
     number: '02',
     icon: FileUp,
-    title: 'Importe extratos ou lance pelo Assistente',
+    title: 'Importe extratos, lance pelo Assistente ou ajuste o Caixa',
     description:
-      'Traga faturas em CSV ou OFX com categorização automática, use atalhos rápidos ou envie uma mensagem ao Assistente Local (ex.: "Gastei 45,90 no iFood").',
+      'Traga faturas em CSV/OFX, organize Receitas em aba dedicada, antecipe parcelas com desconto ou mande uma mensagem ao Assistente Local (ex.: "Gastei 45,90 no iFood").',
   },
   {
     number: '03',
     icon: Smartphone,
-    title: 'Use no PWA ou no App Android nativo',
+    title: 'Use no PWA ou baixe o APK Android assinado',
     description:
-      'Instale como PWA no iOS/Desktop ou use o aplicativo Android nativo (offline-first com Gerenciador de Senhas do Google) e acompanhe seu Caixa sincronizado em tempo real.',
+      'Instale como PWA no iOS/Desktop ou baixe o APK Android oficial nas GitHub Releases (R8, offline-first e Gerenciador de Senhas do Google) com sincronização em tempo real.',
   },
 ];
 
 const EXTRAS = [
   { icon: Bot, label: 'Assistente 100% Local', waveOrder: 0 },
-  { icon: KeyRound, label: 'Google Password Manager', waveOrder: 3 },
+  { icon: KeyRound, label: 'Login Google & Senhas', waveOrder: 3 },
   { icon: Search, label: 'Busca Global (Ctrl+K)', waveOrder: 1 },
-  { icon: Calculator, label: 'Calculadora integrada', waveOrder: 5 },
-  { icon: StickyNote, label: 'Bloco de notas financeiras', waveOrder: 2 },
-  { icon: FolderKanban, label: 'Pastas & projetos com cores', waveOrder: 6 },
-  { icon: CreditCard, label: 'Múltiplas contas e cartões', waveOrder: 4 },
-  { icon: Printer, label: 'Relatórios em PDF & CSV', waveOrder: 7 },
+  { icon: TrendingUp, label: 'Aba dedicada de Receitas', waveOrder: 5 },
+  { icon: BadgeCheck, label: 'Quitação antecipada c/ desc.', waveOrder: 2 },
+  { icon: Calculator, label: 'Calculadora integrada', waveOrder: 6 },
+  { icon: StickyNote, label: 'Bloco de notas financeiras', waveOrder: 4 },
+  { icon: FolderKanban, label: 'Pastas & tetos por categoria', waveOrder: 7 },
+  { icon: CreditCard, label: 'Múltiplas contas e moedas', waveOrder: 8 },
+  { icon: Printer, label: 'Relatórios em PDF & CSV', waveOrder: 9 },
 ];
 
 export const HowItWorksSection: React.FC = () => {
@@ -176,15 +181,26 @@ export const HowItWorksSection: React.FC = () => {
               </div>
 
               <MaskSlide direction="up" delay={360} duration={660} className="mt-6">
-                <a
-                  href={APP_URL}
-                  target="_blank"
-                  rel="noreferrer"
-                  className="w-full inline-flex items-center justify-center gap-2 px-5 py-3.5 rounded-full bg-white text-[#103640] hover:bg-emerald-50 font-semibold text-sm shadow-lg caspian-cta"
-                >
-                  <span>Abrir {APP_DISPLAY_DOMAIN}</span>
-                  <ArrowUpRight className="w-4 h-4" />
-                </a>
+                <div className="space-y-2.5">
+                  <a
+                    href={APP_URL}
+                    target="_blank"
+                    rel="noreferrer"
+                    className="w-full inline-flex items-center justify-center gap-2 px-5 py-3.5 rounded-full bg-white text-[#103640] hover:bg-emerald-50 font-semibold text-sm shadow-lg caspian-cta"
+                  >
+                    <span>Abrir {APP_DISPLAY_DOMAIN}</span>
+                    <ArrowUpRight className="w-4 h-4" />
+                  </a>
+                  <a
+                    href={ANDROID_APK_RELEASE_URL}
+                    target="_blank"
+                    rel="noreferrer"
+                    className="w-full inline-flex items-center justify-center gap-2 px-5 py-2.5 rounded-full velora-glass text-white hover:bg-white/22 font-semibold text-xs caspian-cta"
+                  >
+                    <Download className="w-3.5 h-3.5 text-emerald-200" />
+                    <span>Baixar APK Android (GitHub Release · SHA-256)</span>
+                  </a>
+                </div>
               </MaskSlide>
             </ScrollDepthPanel>
 

@@ -7,6 +7,7 @@ import {
   Sparkles,
   CheckCircle2,
   RefreshCw,
+  Calculator,
 } from 'lucide-react';
 import { InteractivePreview } from './InteractivePreview';
 import { MaskSlide, Reveal, WordReveal, useReveal } from './MotionPrimitives';
@@ -14,10 +15,11 @@ import { APP_URL, APP_DISPLAY_DOMAIN } from '../lib/themes';
 
 const TRUST_ITEMS = [
   { icon: Bot, label: 'Assistente 100% Local', waveOrder: 0 },
-  { icon: Smartphone, label: 'Web, PWA & App Android', waveOrder: 2 },
+  { icon: Smartphone, label: 'Web, PWA & APK Android', waveOrder: 2 },
   { icon: RefreshCw, label: 'Sync Desktop ↔ Mobile', waveOrder: 1 },
-  { icon: ShieldCheck, label: 'AES-256-GCM & LGPD', waveOrder: 4 },
-  { icon: CheckCircle2, label: 'Importação CSV & OFX', waveOrder: 3 },
+  { icon: Calculator, label: 'Calculadoras & Guias Grátis', waveOrder: 4 },
+  { icon: ShieldCheck, label: 'Login Google, AES-256 & LGPD', waveOrder: 3 },
+  { icon: CheckCircle2, label: 'Importação CSV & OFX', waveOrder: 5 },
 ];
 
 export const Hero: React.FC = () => {
@@ -49,7 +51,7 @@ export const Hero: React.FC = () => {
               </span>
               <span className="font-semibold tracking-tight">Finance OS v3.0</span>
               <span className="text-white/45">•</span>
-              <span className="text-white/85">Ocean Teal Bento, Assistente Local &amp; App Android</span>
+              <span className="text-white/85">Bento Grid, Login Google, Assistente Local &amp; APK Android</span>
             </div>
           </MaskSlide>
 
@@ -77,9 +79,9 @@ export const Hero: React.FC = () => {
           <Reveal variant="fade" delay={520} duration={760} immediate>
             <p className="mt-6 text-base sm:text-lg text-white/82 max-w-2xl mx-auto leading-relaxed">
               Organize faturas, receitas, parcelamentos, compras futuras e metas em um painel
-              Bento Grid com vidro fosco, <strong className="text-white font-medium">Caixa ao vivo</strong>,{' '}
+              Bento Grid com vidro fosco, <strong className="text-white font-medium">Caixa ao vivo ajustável</strong>,{' '}
               <strong className="text-white font-medium">Assistente Financeiro 100% local</strong>,
-              sincronização Desktop ↔ Mobile (PWA &amp; Android) e{' '}
+              login com Google, calculadoras e guias gratuitos, sincronização Desktop ↔ Mobile (PWA &amp; Android) e{' '}
               <strong className="text-white font-medium">40 controles de Segurança &amp; LGPD</strong>.
             </p>
           </Reveal>

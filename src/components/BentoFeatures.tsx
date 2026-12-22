@@ -17,7 +17,9 @@ import {
   ShieldCheck,
   KeyRound,
   Sparkles,
+  ArrowUpRight,
 } from 'lucide-react';
+import { ANDROID_APK_RELEASE_URL } from '../lib/themes';
 import {
   LineReveal,
   MaskSlide,
@@ -79,13 +81,17 @@ export const BentoFeatures: React.FC = () => {
                 </Reveal>
               </div>
               <h3 className="mt-5 text-xl sm:text-2xl font-semibold text-slate-900 dark:text-white">
-                Caixa ao vivo + saldo acumulado automático
+                Caixa ao vivo ajustável + saldo acumulado automático
               </h3>
               <p className="mt-2.5 text-sm sm:text-base text-slate-600 dark:text-slate-300 leading-relaxed">
                 Esqueça saldos inflados por receitas que ainda nem caíram na conta. O Finance OS
-                contabiliza entradas apenas a partir da data de vencimento, soma automaticamente o{' '}
+                contabiliza entradas apenas na data de vencimento, soma automaticamente o{' '}
                 <strong className="text-slate-900 dark:text-white font-medium">saldo acumulado</strong>{' '}
-                dos meses anteriores e liquida receitas no dia exato em que vencem.
+                dos meses anteriores, liquida receitas no dia exato e permite{' '}
+                <strong className="text-slate-900 dark:text-white font-medium">
+                  ajuste manual ou automático do Caixa
+                </strong>{' '}
+                direto pelo cabeçalho.
               </p>
             </div>
 
@@ -279,12 +285,16 @@ export const BentoFeatures: React.FC = () => {
                 </span>
               </div>
               <h3 className="mt-5 text-xl sm:text-2xl font-semibold text-slate-900 dark:text-white">
-                App Android nativo &amp; login integrado
+                App Android nativo &amp; Login com Google
               </h3>
               <p className="mt-2.5 text-sm text-slate-600 dark:text-slate-300 leading-relaxed">
-                Além da versão Web e PWA, o Finance OS conta com aplicativo Android embarcado para
-                abertura instantânea: visual Edge-to-Edge, SplashScreen sem flash, gesto Voltar
-                inteligente, feedback háptico e experiência limpa sem anúncios no app.
+                Além da versão Web e PWA, baixe o APK Android assinado (R8) com abertura
+                instantânea offline-first: Edge-to-Edge, SplashScreen sem flash, gesto Voltar
+                inteligente, feedback háptico, zero anúncios no app e{' '}
+                <strong className="text-slate-900 dark:text-white font-medium">
+                  Login com Google em 1 clique
+                </strong>
+                .
               </p>
             </div>
 
@@ -295,23 +305,34 @@ export const BentoFeatures: React.FC = () => {
                 </span>
                 <div className="min-w-0">
                   <span className="block text-xs font-semibold text-slate-900 dark:text-white">
-                    Gerenciador de Senhas do Google
+                    Google Sign-In &amp; Password Manager
                   </span>
                   <span className="block text-[11px] text-slate-500 dark:text-slate-400">
-                    Android Credential Manager + sincronização Web ↔ App
+                    Google Identity Services + Android Credential Manager
                   </span>
                 </div>
               </div>
-              <div className="flex flex-wrap gap-1.5 pt-1">
-                <span className="px-2 py-0.5 rounded-full bg-white dark:bg-white/8 border border-slate-200/80 dark:border-white/10 text-[10.5px] font-medium text-slate-600 dark:text-slate-300">
-                  Edge-to-Edge
-                </span>
-                <span className="px-2 py-0.5 rounded-full bg-white dark:bg-white/8 border border-slate-200/80 dark:border-white/10 text-[10.5px] font-medium text-slate-600 dark:text-slate-300">
-                  Feedback Háptico
-                </span>
-                <span className="px-2 py-0.5 rounded-full bg-white dark:bg-white/8 border border-slate-200/80 dark:border-white/10 text-[10.5px] font-medium text-slate-600 dark:text-slate-300">
-                  Zero anúncios no APK
-                </span>
+              <div className="flex flex-wrap items-center justify-between gap-2 pt-1">
+                <div className="flex flex-wrap gap-1.5">
+                  <span className="px-2 py-0.5 rounded-full bg-white dark:bg-white/8 border border-slate-200/80 dark:border-white/10 text-[10.5px] font-medium text-slate-600 dark:text-slate-300">
+                    Edge-to-Edge
+                  </span>
+                  <span className="px-2 py-0.5 rounded-full bg-white dark:bg-white/8 border border-slate-200/80 dark:border-white/10 text-[10.5px] font-medium text-slate-600 dark:text-slate-300">
+                    Háptico
+                  </span>
+                  <span className="px-2 py-0.5 rounded-full bg-white dark:bg-white/8 border border-slate-200/80 dark:border-white/10 text-[10.5px] font-medium text-slate-600 dark:text-slate-300">
+                    Zero anúncios no APK
+                  </span>
+                </div>
+                <a
+                  href={ANDROID_APK_RELEASE_URL}
+                  target="_blank"
+                  rel="noreferrer"
+                  className="inline-flex items-center gap-1 text-[11px] font-semibold text-accent-700 dark:text-accent-300 hover:underline"
+                >
+                  <span>Baixar APK</span>
+                  <ArrowUpRight className="w-3 h-3" />
+                </a>
               </div>
             </div>
           </Reveal>
@@ -326,12 +347,15 @@ export const BentoFeatures: React.FC = () => {
                 <Receipt className="w-5 h-5" />
               </span>
               <h3 className="mt-4 text-lg font-semibold text-slate-900 dark:text-white">
-                Faturas até 240x &amp; Importação CSV/OFX
+                Faturas até 240x, Quitação Antecipada &amp; CSV/OFX
               </h3>
               <p className="mt-2 text-sm text-slate-600 dark:text-slate-300 leading-relaxed">
-                Despesas à vista, fixas (semanal/mensal/anual) e parceladas com projeção automática.
-                Importe extratos bancários com detecção de duplicadas e categorização inteligente
-                por palavras-chave editáveis.
+                Despesas à vista, fixas e parceladas (com aba dedicada de Receitas),{' '}
+                <strong className="text-slate-900 dark:text-white font-medium">
+                  quitação antecipada com cálculo de desconto
+                </strong>
+                , ações em lote, importação CSV/OFX sem duplicadas e categorização por
+                palavras-chave editáveis.
               </p>
             </div>
             <div className="mt-5 flex flex-wrap gap-1.5">
@@ -342,7 +366,7 @@ export const BentoFeatures: React.FC = () => {
                 <Keyboard className="w-3 h-3" /> Ctrl+K &amp; N
               </span>
               <span className="px-2.5 py-1 rounded-full bg-slate-100 dark:bg-white/6 text-[11px] font-medium text-slate-700 dark:text-slate-300">
-                Desfazer (Undo)
+                Ações em lote &amp; Undo
               </span>
             </div>
           </ScrollHorizontalCard>
@@ -356,12 +380,15 @@ export const BentoFeatures: React.FC = () => {
                 <BellRing className="w-5 h-5" />
               </span>
               <h3 className="mt-4 text-lg font-semibold text-slate-900 dark:text-white">
-                Alertas Proativos &amp; Virada de Mês
+                Alertas Proativos &amp; Adiamento Automático
               </h3>
               <p className="mt-2 text-sm text-slate-600 dark:text-slate-300 leading-relaxed">
-                Central de notificações no cabeçalho e alertas inteligentes avisando faturas perto
-                do vencimento (mesmo cruzando a virada do mês) e receitas vencendo hoje, com
-                quitação rápida em um clique.
+                Configure avisos com 1 a 15 dias de antecedência (inclusive na virada do mês),
+                receba liquidação automática de receitas no vencimento e ative o{' '}
+                <strong className="text-slate-900 dark:text-white font-medium">
+                  adiamento automático de vencidas
+                </strong>{' '}
+                com etiqueta <span className="font-mono text-xs">De Mês/Ano</span>.
               </p>
             </div>
             <div className="mt-5 p-3 rounded-xl bg-amber-50/80 dark:bg-amber-500/10 border border-amber-200/70 dark:border-amber-400/20 text-xs text-amber-900 dark:text-amber-200 flex items-center justify-between">
@@ -379,11 +406,15 @@ export const BentoFeatures: React.FC = () => {
                 <CalendarRange className="w-5 h-5" />
               </span>
               <h3 className="mt-4 text-lg font-semibold text-slate-900 dark:text-white">
-                Mapa de Parcelamentos &amp; Alívio Mensal
+                Parcelamentos, Tetos &amp; Evolução Semestral
               </h3>
               <p className="mt-2 text-sm text-slate-600 dark:text-slate-300 leading-relaxed">
-                Saiba exatamente até qual mês cada parcela vai com tooltips interativos e visualize
-                nos próximos 6 ou 12 meses quando seu orçamento ganha fôlego.
+                Veja até qual mês cada parcela vai com tooltips interativos, monitore tetos mensais
+                por categoria e compare receitas × faturas na{' '}
+                <strong className="text-slate-900 dark:text-white font-medium">
+                  Evolução Semestral (6 meses)
+                </strong>
+                .
               </p>
             </div>
             <div className="mt-5 flex items-center justify-between text-xs pt-3 border-t border-slate-100 dark:border-white/8">

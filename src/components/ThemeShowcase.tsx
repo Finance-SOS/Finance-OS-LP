@@ -1,5 +1,5 @@
 import React, { useState } from 'react';
-import { Palette, Sun, Moon, Check, Sparkles, UserCheck } from 'lucide-react';
+import { Palette, Sun, Moon, Check, Sparkles, UserCheck, Globe, Monitor, Bell, CalendarClock } from 'lucide-react';
 import { ACCENT_PRESETS, type AccentThemeId } from '../lib/themes';
 import {
   MaskSlide,
@@ -65,9 +65,10 @@ export const ThemeShowcase: React.FC<ThemeShowcaseProps> = ({
 
             <Reveal variant="ghost-fade" delay={140} duration={720}>
               <p className="text-base text-slate-600 dark:text-slate-300 leading-relaxed">
-                No Finance OS, escolha entre 5 presets curados, 20 tons adicionais ou qualquer código
-                HEX livre — o motor gera dinamicamente os 11 tons de acento e harmoniza o cabeçalho
-                atmosférico instantaneamente. Experimente agora nesta própria página:
+                No Finance OS, escolha entre modo Claro, Escuro ou Sistema, 4 moedas (BRL, USD,
+                EUR e GBP), 5 presets curados, 20 tons adicionais ou qualquer código HEX livre —
+                o motor gera dinamicamente os 11 tons de acento e harmoniza o cabeçalho atmosférico
+                instantaneamente. Experimente agora nesta própria página:
               </p>
             </Reveal>
 
@@ -135,6 +136,26 @@ export const ThemeShowcase: React.FC<ThemeShowcaseProps> = ({
                   </span>
                 </button>
               </Reveal>
+            </div>
+
+            {/* Extra App Appearance & Behavior Preferences */}
+            <div className="flex flex-wrap gap-2 pt-1">
+              <span className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-[var(--surface-card)] border border-[var(--border-hairline)] text-[11px] font-medium text-slate-600 dark:text-slate-300">
+                <Globe className="w-3.5 h-3.5 text-accent-600 dark:text-accent-300" />
+                Moedas: R$ · $ · € · £
+              </span>
+              <span className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-[var(--surface-card)] border border-[var(--border-hairline)] text-[11px] font-medium text-slate-600 dark:text-slate-300">
+                <Monitor className="w-3.5 h-3.5 text-accent-600 dark:text-accent-300" />
+                Claro, Escuro ou Sistema
+              </span>
+              <span className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-[var(--surface-card)] border border-[var(--border-hairline)] text-[11px] font-medium text-slate-600 dark:text-slate-300">
+                <Bell className="w-3.5 h-3.5 text-accent-600 dark:text-accent-300" />
+                Alertas: 1d a 15d
+              </span>
+              <span className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-[var(--surface-card)] border border-[var(--border-hairline)] text-[11px] font-medium text-slate-600 dark:text-slate-300">
+                <CalendarClock className="w-3.5 h-3.5 text-accent-600 dark:text-accent-300" />
+                Adiamento automático
+              </span>
             </div>
           </div>
 

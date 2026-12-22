@@ -3,6 +3,7 @@ import { Navbar } from './components/Navbar';
 import { Hero } from './components/Hero';
 import { BentoFeatures } from './components/BentoFeatures';
 import { ThemeShowcase } from './components/ThemeShowcase';
+import { FreeToolsSection } from './components/FreeToolsSection';
 import { SecuritySection } from './components/SecuritySection';
 import { HowItWorksSection } from './components/HowItWorksSection';
 import { FaqAndCta } from './components/FaqAndCta';
@@ -71,6 +72,7 @@ export const App: React.FC = () => {
           accentTheme={accentTheme}
           onChangeAccent={setAccentTheme}
         />
+        <FreeToolsSection />
         <SecuritySection />
         <HowItWorksSection />
         <FaqAndCta />

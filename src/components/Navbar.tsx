@@ -21,6 +21,7 @@ const NAV_LINKS = [
   { href: '#preview', label: 'Preview' },
   { href: '#funcionalidades', label: 'Recursos' },
   { href: '#personalizacao', label: 'Temas' },
+  { href: '#recursos-gratuitos', label: 'Guias & Calc.' },
   { href: '#seguranca', label: 'Segurança & LGPD' },
   { href: '#como-funciona', label: 'Como Funciona' },
   { href: '#faq', label: 'FAQ' },

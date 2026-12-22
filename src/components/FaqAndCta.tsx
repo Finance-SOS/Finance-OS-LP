@@ -1,6 +1,12 @@
 import React, { useState } from 'react';
 import { ChevronDown, ArrowUpRight, Wallet } from 'lucide-react';
-import { APP_URL, APP_DISPLAY_DOMAIN } from '../lib/themes';
+import {
+  APP_URL,
+  APP_DISPLAY_DOMAIN,
+  CALCULATORS_URL,
+  GUIDES_URL,
+  ANDROID_APK_RELEASE_URL,
+} from '../lib/themes';
 import {
   MaskSlide,
   Reveal,
@@ -13,7 +19,11 @@ import {
 const FAQS = [
   {
     q: 'Preciso baixar ou instalar algum programa para usar o Finance OS?',
-    a: 'Não é obrigatório! Basta acessar osfinance.com.br pelo navegador do computador ou celular. Se preferir experiência de aplicativo, você pode instalar como PWA (iOS, Android e desktop) ou usar o app Android nativo (Capacitor 9) com bundle embarcado offline-first, Edge-to-Edge, feedback háptico e integração ao Gerenciador de Senhas do Google.',
+    a: 'Não é obrigatório! Basta acessar osfinance.com.br pelo navegador do computador ou celular (entrando com Google em 1 clique ou com e-mail e senha). Se preferir experiência de aplicativo, instale como PWA (iOS, Android e desktop) ou baixe o APK Android assinado (Capacitor 9 + R8) direto nas GitHub Releases com bundle offline-first, Edge-to-Edge e feedback háptico.',
+  },
+  {
+    q: 'Posso usar as calculadoras financeiras e os guias sem criar conta?',
+    a: 'Sim! Em osfinance.com.br/calculadoras você simula Juros Compostos, Regra 50/30/20 e Reserva de Emergência gratuitamente direto no navegador, sem login. E em osfinance.com.br/guias você acessa 6 guias práticos sobre orçamento, reserva, faturas parceladas, gastos fixos, juros compostos e metas.',
   },
   {
     q: 'O Assistente Financeiro envia meus dados para alguma IA externa?',
@@ -28,27 +38,31 @@ const FAQS = [
     a: 'Sim. Tanto no PWA quanto no app Android nativo (com bundle embarcado offline-first), você pode criar, editar ou quitar lançamentos mesmo offline. A Fila Offline guarda tudo com segurança e sincroniza automaticamente assim que a conexão voltar.',
   },
   {
-    q: 'Consigo importar extratos e faturas do meu banco?',
-    a: 'Sim! Na aba Faturas você pode importar arquivos CSV e OFX do seu banco ou cartão, com detecção automática de lançamentos duplicados e categorização inteligente baseada em palavras-chave que você mesmo pode personalizar.',
+    q: 'Consigo importar extratos, quitar parcelas antecipadamente ou adiar vencidas?',
+    a: 'Sim! Na aba Faturas você importa arquivos CSV e OFX com detecção de duplicadas e categorização por palavras-chave editáveis, executa ações em lote, faz quitação antecipada de parcelamentos com cálculo automático de desconto à vista e pode ativar o adiamento automático de faturas vencidas (ao virar o mês ou após X dias de atraso, com etiqueta De Mês/Ano).',
   },
   {
-    q: 'Como funciona o cálculo do Caixa ao vivo no cabeçalho?',
-    a: 'Para refletir o dinheiro que você realmente tem disponível hoje, receitas futuras só entram no saldo a partir da data de vencimento, somadas automaticamente ao saldo acumulado dos meses anteriores. No dia em que uma receita vence, ela é liquidada automaticamente.',
+    q: 'Como funciona o cálculo e o ajuste do Caixa ao vivo no cabeçalho?',
+    a: 'No modo Automático, receitas futuras só entram no saldo a partir da data de vencimento, somadas ao saldo acumulado dos meses anteriores — e no dia do vencimento a receita é liquidada automaticamente. Se preferir, basta clicar na pílula Caixa no cabeçalho para ajustar o saldo manualmente ou aplicar um ajuste fino.',
   },
   {
     q: 'Meus dados financeiros ficam seguros e privados?',
-    a: 'Sim. A plataforma implementa 40 controles de segurança e conformidade completa com a LGPD: criptografia AES-256-GCM para dados sensíveis, proteção atômica contra força bruta, login integrado ao Gerenciador de Senhas do Google (Credential Manager), Assistente 100% local, modo privacidade, exportação JSON e exclusão definitiva da conta quando desejar.',
+    a: 'Sim. A plataforma implementa 40 controles de segurança e conformidade completa com a LGPD: Login com Google (Google Identity Services), criptografia AES-256-GCM para dados sensíveis, proteção atômica contra força bruta, aviso e desconexão automática por inatividade, Consent Mode V2 para cookies, Assistente 100% local, modo privacidade, exportação JSON e exclusão definitiva da conta em 1 clique.',
   },
 ];
 
 const FOOTER_NAV_LINKS = [
   { href: '#preview', label: 'Preview' },
   { href: '#funcionalidades', label: 'Recursos' },
+  { href: '#recursos-gratuitos', label: 'Guias & Calculadoras' },
   { href: '#seguranca', label: 'Segurança & LGPD' },
   { href: '#como-funciona', label: 'Como Funciona' },
 ];
 
 const FOOTER_LEGAL_LINKS = [
+  { href: CALCULATORS_URL, label: 'Calculadoras' },
+  { href: GUIDES_URL, label: 'Guias' },
+  { href: ANDROID_APK_RELEASE_URL, label: 'APK Android' },
   { href: `${APP_URL}sobre`, label: 'Sobre' },
   { href: `${APP_URL}privacidade`, label: 'Privacidade' },
   { href: `${APP_URL}cookies`, label: 'Cookies' },
@@ -170,9 +184,9 @@ export const FaqAndCta: React.FC = () => {
             </h2>
             <Reveal variant="ghost-fade" delay={180} duration={720}>
               <p className="mt-4 text-sm sm:text-base text-white/82 leading-relaxed">
-                Acesse direto do navegador, instale como PWA ou use no app Android nativo. Assistente
-                Financeiro 100% local, sincronização automática entre dispositivos e 40 controles de
-                segurança &amp; LGPD.
+                Entre com Google em 1 clique no navegador, instale como PWA ou baixe o APK Android
+                assinado. Assistente Financeiro 100% local, calculadoras e guias gratuitos,
+                sincronização automática e 40 controles de segurança &amp; LGPD.
               </p>
             </Reveal>
             <div className="mt-8 flex flex-col sm:flex-row items-center justify-center gap-3.5">
