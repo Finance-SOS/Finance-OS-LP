@@ -21,6 +21,7 @@ import {
   APP_URL,
   APP_DISPLAY_DOMAIN,
   ANDROID_APK_RELEASE_URL,
+  STATUS_URL,
 } from "../lib/themes";
 import {
   LineReveal,
@@ -166,10 +167,15 @@ export const HowItWorksSection: React.FC = () => {
                   <Globe className="w-3.5 h-3.5 text-emerald-300" />
                   {APP_DISPLAY_DOMAIN}
                 </span>
-                <span className="inline-flex items-center gap-1.5 text-[11px] text-emerald-200 font-medium">
+                <a
+                  href={STATUS_URL}
+                  target="_blank"
+                  rel="noreferrer"
+                  className="inline-flex items-center gap-1.5 text-[11px] text-emerald-200 hover:text-white font-medium transition-colors"
+                >
                   <span className="w-2 h-2 rounded-full bg-emerald-400 animate-pulse" />
                   Online 24/7
-                </span>
+                </a>
               </div>
 
               <h3 className="mt-5 text-2xl font-semibold tracking-tight">

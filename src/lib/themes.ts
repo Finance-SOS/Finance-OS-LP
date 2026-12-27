@@ -48,7 +48,9 @@ export const ACCENT_PRESETS: AccentPreset[] = [
 
 export const APP_URL = 'https://www.osfinance.com.br/';
 export const APP_DISPLAY_DOMAIN = 'osfinance.com.br';
+export const RELEASES_URL = 'https://github.com/Finance-SOS/Finance-OS-Releases/releases/latest';
+export const DOCS_URL = 'https://finance-sos.github.io/Finance-OS-Docs/';
+export const STATUS_URL = 'https://finance-sos.github.io/Finance-OS-Status/';
 export const CALCULATORS_URL = 'https://www.osfinance.com.br/calculadoras';
 export const GUIDES_URL = 'https://www.osfinance.com.br/guias';
-export const ANDROID_APK_RELEASE_URL =
-  'https://github.com/Finance-SOS/Finance-OS/releases/latest';
+export const ANDROID_APK_RELEASE_URL = RELEASES_URL;

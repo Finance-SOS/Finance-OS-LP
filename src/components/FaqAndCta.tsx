@@ -6,6 +6,8 @@ import {
   CALCULATORS_URL,
   GUIDES_URL,
   ANDROID_APK_RELEASE_URL,
+  DOCS_URL,
+  STATUS_URL,
 } from "../lib/themes";
 import {
   MaskSlide,
@@ -62,7 +64,9 @@ const FOOTER_NAV_LINKS = [
 const FOOTER_LEGAL_LINKS = [
   { href: CALCULATORS_URL, label: "Calculadoras" },
   { href: GUIDES_URL, label: "Guias" },
+  { href: DOCS_URL, label: "Central de Ajuda" },
   { href: ANDROID_APK_RELEASE_URL, label: "APK Android" },
+  { href: STATUS_URL, label: "Status" },
   { href: `${APP_URL}sobre`, label: "Sobre" },
   { href: `${APP_URL}privacidade`, label: "Privacidade" },
   { href: `${APP_URL}cookies`, label: "Cookies" },
