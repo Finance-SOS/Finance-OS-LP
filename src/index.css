@@ -133,25 +133,25 @@
   --ease-editorial: cubic-bezier(0.22, 1, 0.36, 1);
 }
 
-/* Superfície Ice-Mist (Claro) */
+/* Superfície Pearl Alabaster (Claro) */
 :root {
-  --surface-canvas: #eef3f4;
+  --surface-canvas: color-mix(in srgb, var(--accent-50) 22%, #f5f7fa);
   --surface-card: #ffffff;
-  --surface-subtle: #f4f8f9;
+  --surface-subtle: color-mix(in srgb, var(--accent-50) 26%, #eef2f6);
   --surface-elevated: #ffffff;
-  --border-hairline: #dce6e9;
-  --border-strong: #c2d3d8;
+  --border-hairline: color-mix(in srgb, var(--accent-300) 18%, #e2e8f0);
+  --border-strong: color-mix(in srgb, var(--accent-400) 28%, #cbd5e1);
   color-scheme: light;
 }
 
-/* Superfície Deep Ocean Slate (Escuro) */
+/* Superfície Obsidian Graphite (Escuro) */
 .dark {
-  --surface-canvas: #0b1317;
-  --surface-card: #121e24;
-  --surface-subtle: #16252c;
-  --surface-elevated: #1b2d36;
-  --border-hairline: #1f323b;
-  --border-strong: #2c4552;
+  --surface-canvas: color-mix(in srgb, var(--accent-950) 12%, #070a0f);
+  --surface-card: color-mix(in srgb, var(--accent-950) 11%, #10151e);
+  --surface-subtle: color-mix(in srgb, var(--accent-950) 10%, #151c27);
+  --surface-elevated: color-mix(in srgb, var(--accent-900) 14%, #1c2433);
+  --border-hairline: color-mix(in srgb, var(--accent-400) 11%, rgba(255, 255, 255, 0.085));
+  --border-strong: color-mix(in srgb, var(--accent-400) 24%, rgba(255, 255, 255, 0.16));
   color-scheme: dark;
 }
 
@@ -166,13 +166,13 @@ html.theme-transitioning * {
 body {
   font-family: var(--font-sans);
   background-color: var(--surface-canvas);
-  color: #132028;
+  color: #0f172a;
   overflow-x: hidden;
   @apply antialiased selection:bg-accent-500/20 selection:text-accent-800 dark:selection:text-accent-200;
 }
 
 .dark body {
-  color: #f1f7f9;
+  color: #f1f5f9;
 }
 
 h1,
@@ -225,17 +225,19 @@ h4 {
 /* Velora Bento Card Surface */
 .velora-card {
   background-color: var(--surface-card);
-  border: 1px solid rgba(203, 218, 222, 0.78);
+  border: 1px solid var(--border-hairline);
   border-radius: 1.5rem;
   box-shadow:
-    0 10px 32px -14px rgba(15, 48, 58, 0.09),
-    0 1px 2px rgba(15, 48, 58, 0.04);
+    0 1px 2px rgba(15, 23, 42, 0.04),
+    0 10px 28px -14px color-mix(in srgb, var(--accent-950) 12%, rgba(15, 23, 42, 0.08));
 }
 
 .dark .velora-card {
   background-color: var(--surface-card);
-  border-color: rgba(255, 255, 255, 0.08);
-  box-shadow: 0 14px 36px -14px rgba(0, 0, 0, 0.55);
+  border-color: var(--border-hairline);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.055),
+    0 14px 36px -16px rgba(0, 0, 0, 0.7);
 }
 
 /* Velora Frosted Glass KPI & Pill Surfaces */

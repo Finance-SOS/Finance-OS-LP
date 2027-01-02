@@ -28,7 +28,7 @@
 
     var metaTheme = document.querySelector('meta[name="theme-color"]');
     if (metaTheme) {
-      metaTheme.setAttribute('content', isDark ? '#081a21' : allowedAccents[accent]);
+      metaTheme.setAttribute('content', isDark ? '#070a0f' : allowedAccents[accent]);
     }
   } catch (e) {
     // Fallback silencioso se storage estiver indisponível
